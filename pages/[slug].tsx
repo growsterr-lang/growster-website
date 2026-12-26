@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
+import Lost from './404'
 
 const SB_URL = 'https://agrctbhbmusxtjstfvst.supabase.co'
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFncmN0YmhibXVzeHRqc3RmdnN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3NTcwODgsImV4cCI6MjA4OTMzMzA4OH0.4hXxsswtPE7PUnKNBWEOpiDRT8T2kMO0HaPUQ8fn2pQ'
@@ -40,7 +41,7 @@ export default function BrandDeck() {
   const [exp, setExp] = useState<Record<number, boolean>>({})
   const [expTrans, setExpTrans] = useState<Record<number, boolean>>({})
 
-  useEffect(() => { if (slug) load(slug as string) }, [slug])
+  useEffect(() => { if (slug) load(slug as string).catch(() => { setNotFound(true); setLoading(false) }) }, [slug])
 
   async function load(s: string) {
     const br = await fetch(`${SB_URL}/rest/v1/preproduction_brands?slug=eq.${s}&select=*`, {
@@ -208,11 +209,7 @@ export default function BrandDeck() {
     </div>
   )
 
-  if (notFound) return (
-    <div style={{ background: '#050508', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Montserrat,sans-serif', textAlign: 'center' as const }}>
-      <div><div style={{ fontSize: 48, marginBottom: 12, color: 'rgba(255,255,255,0.1)' }}>404</div><div style={{ color: 'rgba(255,255,255,0.3)', fontSize: 13 }}>This deck doesn&apos;t exist.</div></div>
-    </div>
-  )
+  if (notFound) return <Lost />
 
   return (<>
     <Head>

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /vendors
+Sitemap: https://www.growster.in/sitemap.xml
