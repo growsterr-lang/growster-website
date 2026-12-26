@@ -8,7 +8,7 @@ const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string
 const rpc = (name: string, body: unknown) => fetch(`${URL_}/rest/v1/rpc/${name}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
 type Sent = { id: string; invoice_number: string | null; amount: number; description: string | null; status: string; review_note: string | null; submitted_at: string }
-const EMPTY = { amount: '', description: '', invoice_number: '', invoice_link: '', po_reference: '', name: '', contact_name: '', contact_email: '', contact_phone: '', gst_number: '', pan_number: '', bank_account_name: '', bank_account_number: '', again: '', bank_ifsc: '' }
+const EMPTY = { amount: '', brand: '', shoot_date: '', description: '', invoice_number: '', invoice_link: '', po_reference: '', name: '', contact_name: '', contact_email: '', contact_phone: '', gst_number: '', pan_number: '', bank_account_name: '', bank_account_number: '', again: '', bank_ifsc: '' }
 type Form = typeof EMPTY
 type K = keyof Form
 // Bank account numbers are never kept on the device
@@ -21,6 +21,8 @@ const plain = (v: string) => v.replace(/[\s-]/g, '').toUpperCase()
 
 const RULES: Partial<Record<K, (f: Form) => string>> = {
   amount: f => (Number(f.amount) > 0 ? '' : 'Enter the invoice total.'),
+  brand: f => (f.brand.trim() ? '' : 'Tell us which brand this was for.'),
+  shoot_date: f => (/^20\d\d-\d\d-\d\d$/.test(f.shoot_date) ? '' : 'Choose the day of the shoot.'),
   invoice_link: f => { try { const u = new URL(link(f.invoice_link)); return u.hostname.includes('.') ? '' : 'Paste the full link.' } catch { return 'Paste a link to the invoice file.' } },
   name: f => (f.name.trim() ? '' : 'Enter your name or your company’s name.'),
   contact_email: f => (/^\S+@\S+\.\S{2,}$/.test(f.contact_email.trim()) ? '' : 'Enter an email we can write to.'),
@@ -30,6 +32,7 @@ const RULES: Partial<Record<K, (f: Form) => string>> = {
   again: f => (!!f.again && plain(f.again) === plain(f.bank_account_number) ? '' : 'The two account numbers don’t match.'),
   bank_ifsc: f => (/^[A-Z]{4}0[A-Z\d]{6}$/.test(plain(f.bank_ifsc)) ? '' : 'An IFSC has 11 characters, and the fifth is a zero.'),
 }
+const shot = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 const STEP: Record<string, number> = { submitted: 1, under_review: 1, approved: 2, paid: 3 }
 const SAYS: Record<string, string> = { submitted: 'Received', under_review: 'Being checked', approved: 'Approved, payment scheduled', paid: 'Paid', rejected: 'Sent back' }
 
@@ -52,11 +55,11 @@ export default function VendorsPage() {
     setBusy(true); setError('')
     try {
       const { again, ...d } = f
-      const res = await rpc('submit_vendor_invoice', { p: { ...d, name: d.name.trim(), contact_email: d.contact_email.trim(), amount: d.amount, invoice_link: link(d.invoice_link), gst_number: plain(d.gst_number), pan_number: plain(d.pan_number), bank_account_number: plain(d.bank_account_number), bank_ifsc: plain(d.bank_ifsc) } })
+      const res = await rpc('submit_vendor_invoice', { p: { ...d, brand: d.brand.trim(), description: [`${d.brand.trim()}, shot ${shot(d.shoot_date)}`, d.description.trim()].filter(Boolean).join('\n'), name: d.name.trim(), contact_email: d.contact_email.trim(), amount: d.amount, invoice_link: link(d.invoice_link), gst_number: plain(d.gst_number), pan_number: plain(d.pan_number), bank_account_number: plain(d.bank_account_number), bank_ifsc: plain(d.bank_ifsc) } })
       if (!res.ok) { const m = (await res.json().catch(() => null))?.message; setError(m && /^Invalid /.test(m) ? `${m}. Check it and try again.` : 'Your invoice didn’t go through. Try again, or write to accounts@growster.in.'); return }
       try { if (keep) localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(KEEP.map(k => [k, f[k]])))); else localStorage.removeItem(STORE) } catch { /* not remembered */ }
       setDone({ amount: f.amount, email: f.contact_email.trim() }); setEmail(f.contact_email.trim()); setKnown(keep); setSeen([])
-      setF(x => ({ ...x, amount: '', description: '', invoice_number: '', invoice_link: '', po_reference: '', bank_account_number: '', again: '' })); window.scrollTo({ top: 0 })
+      setF(x => ({ ...x, amount: '', brand: '', shoot_date: '', description: '', invoice_number: '', invoice_link: '', po_reference: '', bank_account_number: '', again: '' })); window.scrollTo({ top: 0 })
     } catch { setError('You seem to be offline. Your details are still here, so try again in a moment.') } finally { setBusy(false) }
   }
   const look = async (e?: FormEvent) => {
@@ -86,7 +89,8 @@ export default function VendorsPage() {
         <div className={s.form}>
           <section><h2>The invoice</h2><div className={s.grid}>
             <div className={`${s.field} ${s.amount} ${s.wide}`}><label htmlFor="amount">Total, including GST</label><div><span aria-hidden="true">₹</span><input id="amount" inputMode="decimal" autoComplete="off" value={money(f.amount)} placeholder="0" aria-invalid={seen.includes('amount') && !!wrong('amount')} onChange={e => set('amount', digits(e.target.value))} /></div>{seen.includes('amount') && wrong('amount') && <small data-tone="bad">{wrong('amount')}</small>}</div>
-            {field('description', opt('What it’s for'), { placeholder: 'Reel shoot, two days', cls: s.wide })}
+            {field('brand', 'Brand you shot with', { placeholder: 'The Growster client’s name', autoComplete: 'off' })}{field('shoot_date', 'Shoot date', { type: 'date', hint: 'If it ran over several days, choose the first.' })}
+            {field('description', opt('What you did'), { placeholder: 'Camera hire, two days', cls: s.wide })}
             {field('invoice_link', 'Link to the invoice', { placeholder: 'Google Drive or Dropbox link', cls: s.wide, hint: 'Set the file so anyone with the link can view it.' })}
             {field('invoice_number', opt('Invoice number'))}{field('po_reference', opt('PO number'))}
           </div></section>
@@ -103,12 +107,12 @@ export default function VendorsPage() {
           </div><label className={s.check}><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} /><span>Remember my details on this device for next time. Your account number is never saved.</span></label></section>
           <div className={s.send}>{error && <p className={s.bad} role="alert">{error}</p>}<button className={s.main} disabled={busy}>{busy ? 'Sending' : Number(f.amount) ? `Send invoice for ₹${money(f.amount)}` : 'Send invoice'}</button>{known && <button type="button" className={s.plain} onClick={forget}>Not you? Clear details</button>}</div>
         </div>
-        <aside className={s.side}><div><p>You’re sending</p><strong>₹{money(f.amount) || '0'}</strong><dl><div><dt>From</dt><dd>{f.name || 'You'}</dd></div><div><dt>To</dt><dd>Grandir Vitae Pvt. Ltd. (Growster)</dd></div>{f.invoice_number && <div><dt>Invoice</dt><dd>{f.invoice_number}</dd></div>}{f.bank_account_number.length > 3 && <div><dt>Paid into</dt><dd>Account ending {f.bank_account_number.slice(-4)}</dd></div>}</dl><ol><li>You send the invoice</li><li>We check it</li><li>We pay you and send an email</li></ol></div></aside>
+        <aside className={s.side}><div><p>You’re sending</p><strong>₹{money(f.amount) || '0'}</strong><dl><div><dt>From</dt><dd>{f.name || 'You'}</dd></div><div><dt>To</dt><dd>Grandir Vitae Pvt. Ltd. (Growster)</dd></div>{f.brand && <div><dt>For</dt><dd>{f.brand}{f.shoot_date ? `, ${shot(f.shoot_date)}` : ''}</dd></div>}{f.invoice_number && <div><dt>Invoice</dt><dd>{f.invoice_number}</dd></div>}{f.bank_account_number.length > 3 && <div><dt>Paid into</dt><dd>Account ending {f.bank_account_number.slice(-4)}</dd></div>}</dl><ol><li>You send the invoice</li><li>We check it</li><li>We pay you and send an email</li></ol></div></aside>
       </form>}
 
       {tab === 'check' && <div className={s.look}><form onSubmit={look}><div className={s.field}><label htmlFor="look">The email you used</label><input id="look" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required /></div><button className={s.main} disabled={busy}>{busy ? 'Checking' : 'Check'}</button></form>
         {note && <p className={s.empty} role="status">{note}</p>}
-        {list && <ul>{list.map(x => <li key={x.id}><b>₹{money(x.amount)}</b><span>{SAYS[x.status] || x.status}</span><p>{[x.invoice_number, x.description].filter(Boolean).join(', ') || 'Invoice'}</p><p>Sent {new Date(x.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>{x.status === 'rejected' ? <p className={s.note}>{x.review_note || 'We couldn’t accept this one. Write to accounts@growster.in and we’ll sort it out.'}</p> : <div className={s.track}>{['Received', 'Approved', 'Paid'].map((t, i) => <i key={t} data-on={(STEP[x.status] || 0) > i} />)}{['Received', 'Approved', 'Paid'].map((t, i) => <span key={t} data-on={(STEP[x.status] || 0) > i}>{t}</span>)}</div>}</li>)}</ul>}
+        {list && <ul>{list.map(x => <li key={x.id}><b>₹{money(x.amount)}</b><span>{SAYS[x.status] || x.status}</span><p>{[(x.description || '').split('\n')[0], x.invoice_number].filter(Boolean).join(', ') || 'Invoice'}</p><p>Sent {new Date(x.submitted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>{x.status === 'rejected' ? <p className={s.note}>{x.review_note || 'We couldn’t accept this one. Write to accounts@growster.in and we’ll sort it out.'}</p> : <div className={s.track}>{['Received', 'Approved', 'Paid'].map((t, i) => <i key={t} data-on={(STEP[x.status] || 0) > i} />)}{['Received', 'Approved', 'Paid'].map((t, i) => <span key={t} data-on={(STEP[x.status] || 0) > i}>{t}</span>)}</div>}</li>)}</ul>}
       </div>}
     </div>
   )
