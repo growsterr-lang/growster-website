@@ -29,7 +29,7 @@ export default function Layout({ title, desc, path, script, lean, children }: { 
         </header>
         <main id="top">{children}</main>
         <footer><div className="in"><a href="/" className="logo" aria-label="Growster home"><Logo /></a>
-          <nav aria-label="More"><a href="/work">Work</a><a href="/creative-volume">Ads every month</a><a href="/story">Our story</a><a href="/grow">Start a project</a><a href="/vendors">Vendors</a></nav>
+          <nav aria-label="More"><a href="/work">Work</a><a href="/creative-volume">Ads every month</a><a href="/story">Our story</a><a href="/grow">Start a project</a><a href="/vendors">Vendors</a><a href="/brandbook">Brand book</a></nav>
           <nav aria-label="Contact"><a href="mailto:work@growster.in">work@growster.in</a><a href="https://wa.link/qq521h">WhatsApp</a><a href="https://instagram.com/growster.in">Instagram</a></nav>
           <p>Growster is part of Grandir Vitae Pvt. Ltd.</p></div>
           <a id="ham" href="/lost" aria-label="Follow the hamster"><svg viewBox="173 65 59 55"><path d={MARK_HAMSTER} fill="currentColor" /></svg></a></footer>
