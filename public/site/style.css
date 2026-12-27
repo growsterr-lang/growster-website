@@ -99,4 +99,4 @@ details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content
 .step{z-index:3;pointer-events:none}.step.on :is(button,a,input,label){pointer-events:auto}
 #project h1{font-size:clamp(38px,5vw,76px)}#project form{padding-top:clamp(96px,13vh,140px)}.casehero::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:130px;background:linear-gradient(rgba(5,5,8,.6),transparent)}
 #tale li:first-child{opacity:1;visibility:visible}
-#press{background:#d9d9e2;padding-bottom:0}#press .lead{margin-bottom:0}#press .lead p{color:#3c3c44}.hang{position:relative;margin-top:clamp(20px,3vh,36px)}.hang>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.line{padding-top:26px;padding-bottom:90px}
+#press{background:#d9d9e2;padding-bottom:0}#press .lead{margin-bottom:0}#press .lead p{color:#3c3c44}.hang{position:relative;margin-top:clamp(20px,3vh,36px)}#press{position:relative}#press>.flute{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#press .lead{position:relative}.line{padding-top:26px;padding-bottom:clamp(110px,16vh,170px)}

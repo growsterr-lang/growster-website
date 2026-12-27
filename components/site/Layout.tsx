@@ -2,7 +2,7 @@ import Head from 'next/head'
 import { useEffect } from 'react'
 import { MARK_BOX, MARK_CIRCLE, MARK_HAMSTER, MARK_LETTERS } from '../../lib/growsterMark'
 
-const V = '2'
+const V = '3'
 export const Logo = () => <svg viewBox={MARK_BOX} aria-hidden="true"><path d={MARK_LETTERS} fill="currentColor" /><path d={MARK_CIRCLE} fill="currentColor" /><path className="hole" d={MARK_HAMSTER} /></svg>
 
 /** Head, header, footer and the page's script. `lean` drops the menu, for pages people reach from an ad. */
