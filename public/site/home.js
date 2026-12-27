@@ -1,6 +1,6 @@
-import {clamp,lerp,ease,still,small,seen,each,pane,source,drawBars,MOODS,mixPalette} from './light.js'
-import {$,$$} from './common.js'
-import {startWall} from './wall.js'
+import {clamp,lerp,ease,still,small,seen,each,pane,source,drawBars,MOODS,mixPalette} from './light.js?v=4'
+import {$,$$} from './common.js?v=4'
+import {startWall} from './wall.js?v=4'
 startWall($('#wall'),$('#glass'))
 
 const S=$$('#services button'),big=pane($('#pane'),source(S[0].dataset.src),{slat:26});big.open=1

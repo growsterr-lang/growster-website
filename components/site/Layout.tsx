@@ -2,7 +2,7 @@ import Head from 'next/head'
 import { useEffect } from 'react'
 import { MARK_BOX, MARK_CIRCLE, MARK_HAMSTER, MARK_LETTERS } from '../../lib/growsterMark'
 
-const V = '3'
+const V = '4'
 export const Logo = () => <svg viewBox={MARK_BOX} aria-hidden="true"><path d={MARK_LETTERS} fill="currentColor" /><path d={MARK_CIRCLE} fill="currentColor" /><path className="hole" d={MARK_HAMSTER} /></svg>
 
 /** Head, header, footer and the page's script. `lean` drops the menu, for pages people reach from an ad. */
@@ -21,6 +21,7 @@ export default function Layout({ title, desc, path, script, lean, children }: { 
         <link rel="preload" href="/site/a/Geist.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href={`/site/style.css?v=${V}`} />
+        {[script, 'light', 'common', ...(script === 'home' ? ['wall'] : ['grow', 'volume'].includes(script) ? ['steps'] : [])].map(n => <link key={n} rel="modulepreload" href={`/site/${n}.js?v=${V}`} />)}
       </Head>
       <div id="site" data-u={process.env.NEXT_PUBLIC_SUPABASE_URL} data-k={process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}>
         <header id="bar"><a href="/" className="logo" aria-label="Growster home"><Logo /></a>

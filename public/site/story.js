@@ -1,5 +1,5 @@
-import {clamp,lerp,ease,still,small,seen,each,pane,source,drawBars,MOODS,mixPalette} from './light.js'
-import {$,$$} from './common.js'
+import {clamp,lerp,ease,still,small,seen,each,pane,source,drawBars,MOODS,mixPalette} from './light.js?v=4'
+import {$,$$} from './common.js?v=4'
 // One bar of light in 2019. More every year.
 const sec=$('#tale'),c=$('canvas',sec),li=$$('#tale li'),yr=$('.yr'),on=seen(sec),N=li.length,GROW=[.0,.02,.1,.2,.34,.52,.8,1];let q=0;const hash=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)},noise=x=>{const i=Math.floor(x);return lerp(hash(i),hash(i+1),ease(x-i))}
 const mood=[MOODS.day,MOODS.day,MOODS.dawn,MOODS.dawn,MOODS.day,MOODS.day,MOODS.day,MOODS.dusk]

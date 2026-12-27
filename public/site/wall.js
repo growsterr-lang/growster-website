@@ -1,4 +1,4 @@
-import {A,clamp,lerp,ease,MOODS,fit,seen,still} from './light.js'
+import {A,clamp,lerp,ease,MOODS,fit,seen,still} from './light.js?v=4'
 const MONTH=1500,VS='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}'
 const FS=`#version 300 es
 precision highp float;out vec4 o;

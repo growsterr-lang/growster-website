@@ -1,5 +1,5 @@
-import {steps,closing,clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette,$,$$} from './steps.js'
-import {pane,source} from './light.js'
+import {steps,closing,clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette,$,$$} from './steps.js?v=4'
+import {pane,source} from './light.js?v=4'
 const sec=$('#project'),c=$('canvas',sec),on=seen(sec);let lift=0
 $$('.picks label').forEach(l=>{const k=$('canvas',l),i=$('input',l),p=pane(k,source(k.dataset.src),{slat:22});const set=o=>p.open=i.checked?1:o?.62:0;l.onpointerenter=e=>{if(e.pointerType==='mouse')set(true)};l.onpointerleave=()=>set(false);i.onchange=()=>set(false);set(false)})
 const f=steps(sec,{describe:d=>`Service: ${d.getAll('service').join(', ')} | Budget: ${d.get('spend')||'not said'}`})
