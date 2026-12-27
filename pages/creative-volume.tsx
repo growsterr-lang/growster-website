@@ -10,7 +10,7 @@ export default function CreativeVolume() {
       <section className="ask" id="volume"><canvas aria-hidden="true" /><form noValidate data-source="Predictable Creative Volume">
         <div className="step on"><h1>How many new ads do you need a month?</h1><p className="sub">We write, shoot and edit every one. ₹15,000 each.</p>
           <div className="dial"><output htmlFor="ads">60</output><p id="cost">₹9,00,000 a month</p></div>
-          <div className="row"><button type="button" className="btn big" data-next>Get my plan</button><span className="sub drag" style={{ margin: 0 }}>Drag the light</span></div></div>
+          <div className="row"><button type="button" className="btn big" data-next>Get my ad plan</button><span className="sub drag" style={{ margin: 0 }}>Drag the light</span></div></div>
         <div className="step"><h2><span className="n">60</span> ads a month. For which brand?</h2>
           <div className="field"><label htmlFor="v-brand">Brand or website</label><input id="v-brand" name="brand" type="text" autoComplete="organization" placeholder="yourbrand.com" data-need="Tell us the brand so we can look at it first." /></div>
           <div className="field"><span id="v-s">What do you spend on ads a month?</span><div className="chips" role="radiogroup" aria-labelledby="v-s">{['Under ₹10 lakh', '₹10 to 50 lakh', '₹50 lakh to 1 crore', 'Above ₹1 crore'].map(x => <label key={x}><input className="sr" type="radio" name="spend" value={x} /><span>{x}</span></label>)}</div></div>
@@ -30,7 +30,7 @@ export default function CreativeVolume() {
       <Quote />
       <Press />
       <section className="frame"><Lead h="Fair questions" /><div className="faq">{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
-      <section id="again" className="dark"><canvas className="sky" aria-hidden="true" /><div className="in"><h2>It all starts with one number</h2><a className="btn big" href="#volume">Pick your number</a></div></section>
+      <section id="again" className="dark"><canvas className="sky" aria-hidden="true" /><div className="in"><h2>Never run out of ads again</h2><a className="btn big" href="#volume">Get my ad plan</a></div></section>
     </Layout>
   )
 }

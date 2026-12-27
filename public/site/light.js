@@ -17,13 +17,14 @@ const run=t=>{jobs.forEach(f=>f(t));requestAnimationFrame(run)};if(!still)reques
 
 // Silent loops that download when first needed and only play while someone can see them
 const clips={}
-export const clip=n=>clips[n]??=(()=>{const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('muted','');v.users=new Set();v.file=A+n+'.mp4';return v})()
+const HD=new Set('amodira bella cahoot gomechanic libas lucira rubans sawsee sky snitch snitch-check snitch-gold snitch-store snitch-studio sober virgio virgio-red zouk'.split(' '))
+export const clip=n=>clips[n]??=(()=>{const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('muted','');v.users=new Set();v.file=A+n+'.mp4';v.name=n;return v})()
 const tend=()=>Object.values(clips).forEach(v=>{const want=[...v.users].some(f=>f())&&!document.hidden;if(want&&!v.src){v.src=v.file;v.load()}if(want&&!still&&v.paused)v.play().catch(()=>{});if(!want&&!v.paused)v.pause()})
 setInterval(tend,300);addEventListener('pointerdown',()=>setTimeout(tend,0))
 
 /** A few stills that drift and cross-fade, used like a video. */
-export function reel(names){const c=document.createElement('canvas');c.width=1184;c.height=500;const g=c.getContext('2d');let pics=null;c.users=new Set();const load=()=>pics??=names.map(n=>Object.assign(new Image(),{src:A+n+'.webp'}))
-  each(t=>{if(![...c.users].some(f=>f()))return;load();const L=4200,p=t/L,k=Math.floor(p)%pics.length,f=p%1;const put=(im,z,o)=>{if(!im.complete||!im.naturalWidth)return;const s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight)*(1.03+z*.07),w=im.naturalWidth*s,h=im.naturalHeight*s;g.globalAlpha=o;g.drawImage(im,(c.width-w)/2,(c.height-h)*.32,w,h);c.ready=true};put(pics[k],f,1);if(f>.8)put(pics[(k+1)%pics.length],0,(f-.8)/.2)});return c}
+export function reel(names){const c=document.createElement('canvas');c.width=1900;c.height=1000;const g=c.getContext('2d');let pics=null;c.users=new Set();const load=()=>pics??=names.map(n=>Object.assign(new Image(),{src:A+n+'.webp'}))
+  each(t=>{if(![...c.users].some(f=>f()))return;load();const L=4200,p=t/L,k=Math.floor(p)%pics.length,f=p%1;const put=(im,z,o)=>{if(!im.complete||!im.naturalWidth)return;const s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight)*(1.03+z*.07),w=im.naturalWidth*s,h=im.naturalHeight*s;g.globalAlpha=o;g.drawImage(im,(c.width-w)/2,(c.height-h)*.3,w,h);c.ready=true};put(pics[k],f,1);if(f>.8)put(pics[(k+1)%pics.length],0,(f-.8)/.2)});return c}
 const photos={};export const photo=n=>photos[n]??=Object.assign(new Image(),{src:A+n,users:new Set()})
 /** libas → a loop, devil1+devil2 → a reel, face.jpg → a photo */
 const srcs={};export const source=n=>srcs[n]??=n.includes('+')?reel(n.split('+')):/\.\w+$/.test(n)?photo(n):clip(n)
@@ -37,16 +38,16 @@ export function drawBars(el,hs,pal,{off=hs.length,dim,glow,flat}={}){
 }
 
 /** One pane of ribbed glass over moving pictures. open 0 is ribbed, 1 is clear. */
-export function pane(el,src,{slat=24,top=.1,speed=1}={}){
-  const g=el.getContext('2d'),on=seen(el),P={open:0,swap(s){if(s===src&&!next)return;next=s;s.users?.add(on);fade=0}};let o=null,next=null,fade=1,last='';src.users?.add(on)
+export function pane(el,src,{slat=24,top=.1,speed=1,margin}={}){
+  const g=el.getContext('2d'),on=seen(el,margin),open=()=>on()&&P.open>.5,P={open:0,swap(s){if(s===src&&!next)return;next=s;s.users?.add(on);sharp(s);fade=0}};let o=null,next=null,fade=1,last='',hd=null;const sharp=s=>{hd?.users.delete(open);hd=s.name&&HD.has(s.name)?clip(s.name+'-hd'):null;hd?.users.add(open)};src.users?.add(on);sharp(src)
   const ready=s=>s.getContext?s.ready:s.readyState!==undefined?s.readyState>1:s.complete&&s.naturalWidth
   each(()=>{
     if(!on())return;if(o===null)o=P.open;let want=P.open;if(next){fade+=still?1:.06;if(fade<.5||!ready(next)&&fade<4)want=0;else{src.users?.delete(on);src=next;next=null;last=''}}o=still?want:lerp(o,want,(next||o<want?.1:.08)*speed);if(Math.abs(o-want)<.002)o=want
-    if(!ready(src))return;const d=fit(el,1.6),W=el.width,H=el.height;if(!W)return;const key=`${W},${H},${o.toFixed(3)}`,moves=src.getContext||src.videoWidth;if(!moves&&key===last)return;last=key
-    const vw=src.videoWidth||src.naturalWidth||src.width,vh=src.videoHeight||src.naturalHeight||src.height,n=Math.max(1,Math.round(W/(slat*d))),w=W/n,k=Math.max(W/vw,H/vh),cw=W/k,ch=H/k,x0=(vw-cw)/2,y0=(vh-ch)*top
-    if(o===1){g.drawImage(src,x0,y0,cw,ch,0,0,W,H);return}
+    if(!ready(src))return;let pic=src;if(hd&&!next&&P.open>.5&&hd.readyState>2){if(!hd.met){hd.met=true;hd.currentTime=src.currentTime%(hd.duration||1)}else if(!hd.seeking)pic=hd}const d=fit(el,2),W=el.width,H=el.height;if(!W)return;const key=`${W},${H},${o.toFixed(3)}`,moves=src.getContext||src.videoWidth;if(!moves&&key===last)return;last=key
+    const vw=pic.videoWidth||pic.naturalWidth||pic.width,vh=pic.videoHeight||pic.naturalHeight||pic.height,n=Math.max(1,Math.round(W/(slat*d))),w=W/n,k=Math.max(W/vw,H/vh),cw=W/k,ch=H/k,x0=(vw-cw)/2,y0=(vh-ch)*top
+    if(o===1){g.imageSmoothingQuality='high';g.drawImage(pic,x0,y0,cw,ch,0,0,W,H);return}
     for(let i=0;i<n;i++){const local=clamp(o*1.5-Math.abs(i/n-.5)*.9*(1-o)),G=1-ease(local),sw=cw/n*lerp(1,Math.max(4,vw/cw*3),G),cx=x0+cw*(i+.5)/n,sx=clamp(cx-sw/2,0,Math.max(0,vw-Math.min(sw,vw))),x=Math.floor(i*w),x2=Math.floor((i+1)*w)
-      g.drawImage(src,sx,y0,Math.min(sw,vw),ch,x,0,x2-x,H)
+      g.drawImage(pic,sx,y0,Math.min(sw,vw),ch,x,0,x2-x,H)
       if(G>.004){g.globalAlpha=G*.62;const l=g.createLinearGradient(0,H*.05,0,H);MOODS.day.slice().reverse().forEach((c,j)=>l.addColorStop(j/4,css(c)));g.globalCompositeOperation='multiply';g.fillStyle=l;g.fillRect(x,0,x2-x,H);g.globalCompositeOperation='screen';g.globalAlpha=G*.42;g.fillRect(x,0,x2-x,H);g.globalCompositeOperation='source-over';g.globalAlpha=G;const e=g.createLinearGradient(x,0,x2,0);e.addColorStop(0,'rgba(255,255,255,.16)');e.addColorStop(.16,'rgba(255,255,255,0)');e.addColorStop(.45,'rgba(5,5,8,0)');e.addColorStop(1,'rgba(5,5,8,.5)');g.fillStyle=e;g.fillRect(x,0,x2-x,H);g.globalAlpha=1}}
   });return P
 }

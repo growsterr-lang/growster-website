@@ -2,13 +2,13 @@ import Head from 'next/head'
 import { useEffect } from 'react'
 import { MARK_BOX, MARK_CIRCLE, MARK_HAMSTER, MARK_LETTERS } from '../../lib/growsterMark'
 
-const V = '1'
+const V = '2'
 export const Logo = () => <svg viewBox={MARK_BOX} aria-hidden="true"><path d={MARK_LETTERS} fill="currentColor" /><path d={MARK_CIRCLE} fill="currentColor" /><path className="hole" d={MARK_HAMSTER} /></svg>
 
 /** Head, header, footer and the page's script. `lean` drops the menu, for pages people reach from an ad. */
 export default function Layout({ title, desc, path, script, lean, children }: { title: string; desc: string; path: string; script: string; lean?: boolean; children: React.ReactNode }) {
   // The scripts work on finished markup, so they load once React is done with it
-  useEffect(() => { if (document.getElementById('page-js')) return; const s = document.createElement('script'); s.id = 'page-js'; s.type = 'module'; s.src = `/site/${script}.js`; document.body.appendChild(s) }, [script])
+  useEffect(() => { if (document.getElementById('page-js')) return; const s = document.createElement('script'); s.id = 'page-js'; s.type = 'module'; s.src = `/site/${script}.js?v=${V}`; document.body.appendChild(s) }, [script])
   return (
     <>
       <Head>
