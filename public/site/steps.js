@@ -1,6 +1,6 @@
 // The question-by-question form on the lead pages.
-import {clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette} from './light.js?v=4'
-import {$,$$,saveLead,phoneOk} from './common.js?v=4'
+import {clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette} from './light.js?v=5'
+import {$,$$,saveLead,phoneOk} from './common.js?v=5'
 /** level(step) sets how bright the light is, describe(data) writes the note for the team. */
 export function steps(sec,{describe,onStep}){
   const form=$('form',sec),S=$$('.step',form);let k=0,busy=false,done=0

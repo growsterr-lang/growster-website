@@ -1,4 +1,4 @@
-import {steps,closing,clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette,$,$$} from './steps.js?v=4'
+import {steps,closing,clamp,lerp,still,small,seen,each,drawBars,MOODS,mixPalette,$,$$} from './steps.js?v=5'
 const sec=$('#volume'),c=$('canvas',sec),vol=$('#ads'),pull=$('.pull'),on=seen(sec);let lit=30,lift=0
 const q=+new URLSearchParams(location.search).get('ads');if(q>=30&&q<=200)vol.value=q
 const say=()=>{const n=+vol.value;$('.dial output').textContent=n;$('#cost').textContent=`₹${(n*15000).toLocaleString('en-IN')} a month`;$$('.n').forEach(e=>e.textContent=n)};vol.oninput=say;say()

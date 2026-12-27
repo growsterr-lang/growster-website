@@ -16,16 +16,16 @@ const jobs=new Set();export const each=f=>{jobs.add(f);if(still)f(0)}
 const run=t=>{jobs.forEach(f=>f(t));requestAnimationFrame(run)};if(!still)requestAnimationFrame(run);else{const all=()=>jobs.forEach(f=>f(0));addEventListener('scroll',all,{passive:true});setInterval(all,250)}
 
 // Silent loops that download when first needed and only play while someone can see them
-const clips={}
+const clips={},photos={}
 const HD=new Set('amodira bella cahoot gomechanic libas lucira rubans sawsee sky snitch snitch-check snitch-gold snitch-store snitch-studio sober virgio virgio-red zouk'.split(' '))
 export const clip=n=>clips[n]??=(()=>{const v=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,preload:'none'});v.setAttribute('muted','');v.users=new Set();v.file=A+n+'.mp4';v.name=n;return v})()
-const tend=()=>Object.values(clips).forEach(v=>{const want=[...v.users].some(f=>f())&&!document.hidden;if(want&&!v.src){v.src=v.file;v.load()}if(want&&!still&&v.paused)v.play().catch(()=>{});if(!want&&!v.paused)v.pause()})
+const tend=()=>{Object.values(clips).forEach(v=>{const want=[...v.users].some(f=>f())&&!document.hidden;if(want&&!v.src){v.src=v.file;v.load()}if(want&&!still&&v.paused)v.play().catch(()=>{});if(!want&&!v.paused)v.pause()});Object.values(photos).forEach(p=>{if(!p.src&&[...p.users].some(f=>f()))p.src=p.file})}
 setInterval(tend,300);addEventListener('pointerdown',()=>setTimeout(tend,0))
 
 /** A few stills that drift and cross-fade, used like a video. */
 export function reel(names){const c=document.createElement('canvas');c.width=1900;c.height=1000;const g=c.getContext('2d');let pics=null;c.users=new Set();const load=()=>pics??=names.map(n=>Object.assign(new Image(),{src:A+n+'.webp'}))
   each(t=>{if(![...c.users].some(f=>f()))return;load();const L=4200,p=t/L,k=Math.floor(p)%pics.length,f=p%1;const put=(im,z,o)=>{if(!im.complete||!im.naturalWidth)return;const s=Math.max(c.width/im.naturalWidth,c.height/im.naturalHeight)*(1.03+z*.07),w=im.naturalWidth*s,h=im.naturalHeight*s;g.globalAlpha=o;g.drawImage(im,(c.width-w)/2,(c.height-h)*.3,w,h);c.ready=true};put(pics[k],f,1);if(f>.8)put(pics[(k+1)%pics.length],0,(f-.8)/.2)});return c}
-const photos={};export const photo=n=>photos[n]??=Object.assign(new Image(),{src:A+n,users:new Set()})
+export const photo=n=>photos[n]??=Object.assign(new Image(),{file:A+n,users:new Set()})
 /** libas → a loop, devil1+devil2 → a reel, face.jpg → a photo */
 const srcs={};export const source=n=>srcs[n]??=n.includes('+')?reel(n.split('+')):/\.\w+$/.test(n)?photo(n):clip(n)
 

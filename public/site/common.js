@@ -1,5 +1,5 @@
 // Things every page shares: header, films, press line, team, the closing form.
-import {A,clamp,lerp,ease,still,small,seen,each,pane,row,source,drawBars,MOODS,fit} from './light.js?v=4'
+import {A,clamp,lerp,ease,still,small,seen,each,pane,row,source,drawBars,MOODS,fit} from './light.js?v=5'
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
 const site=$('#site')
 
