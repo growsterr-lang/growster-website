@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Theek Hoon for Snitch</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Geist;src:url(/site/a/Geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ease:cubic-bezier(.2,.8,.2,1);--pink:#ff0080;--t:#d4d4da;--q:#a9a9b4;--l:#26262e;--ink:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#050508;color:var(--t);font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(72px,10vw,136px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.lit{background:#fff;--ink:#0a0a0a;--t:#4d4d4d;--q:#6e6e6e;--l:#e4e4e4;color:var(--t)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{color:var(--ink);font-weight:300;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(48px,7.400vw,104px);letter-spacing:-.06em;line-height:.94}h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
+h3{color:var(--ink);font-weight:400;font-size:clamp(22px,2.200vw,28px);letter-spacing:-.03em;line-height:1.2}
+.lead{max-width:56ch;margin-top:22px}.note{font-size:14px;color:var(--q);line-height:1.5}a{color:inherit;text-underline-offset:3px}
+b,strong{font-weight:500;color:var(--ink)}
+button,.btn{font:500 16px/1 Geist,system-ui,sans-serif;border:0;border-radius:8px;min-height:48px;padding:0 22px;background:#fff;color:#0a0a0a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:opacity .25s var(--ease)}
+button:hover,.btn:hover{opacity:.84}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button.line{background:none;color:#fff;box-shadow:inset 0 0 0 1px #55555f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.pl{position:relative;border-radius:16px;overflow:hidden;background:#15131b;aspect-ratio:4/5}.pl>div{position:absolute;inset:0}.pl svg{width:100%;height:100%;display:block}.pl .g{filter:grayscale(1)}
+:root{--th:#3f74ff}.lit{--th:#1d4fd8}
+</style></head><body>
+
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:3;padding:24px max(5vw,20px)}.top .in{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top img{width:132px;display:block}.top nav{display:flex;gap:26px;font-size:15px}.top nav a{text-decoration:none;color:var(--t);padding:10px 0}.top nav a:hover{color:#fff}
+.hero{padding-top:112px;padding-bottom:64px}.hero .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}.hero .lead{margin:26px 0 30px;max-width:38ch;font-size:clamp(18px,1.700vw,21px)}
+@media(min-width:861px){.hero .pl{aspect-ratio:auto;height:min(680px,calc(100vh - 150px));min-height:520px}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.hero{padding-top:104px}}
+</style>
+<header class="top"><div class="in"><a href="/"><img src="/brand/growster-logo-white.svg" alt="Growster home"></a><nav aria-label="On this page"><a href="#ankit">Ankit</a><a href="#scripts">The scenes</a><a href="#lines">What he writes</a><a href="#season">The season</a><a href="#snitch">Snitch in it</a><a href="#make">Making it</a></nav></div></header>
+<main>
+<section class="band hero"><div class="in">
+ <div><h1>Theek Hoon</h1><p class="lead">A ten-part series for Snitch about Ankit, 29. Every episode opens on half a thought. You hear the rest after the last scene, and it always ends on the same two words.</p>
+ <a class="btn" href="#scripts">Read the first episode</a></div>
+ <div class="pl" id="h"></div>
+</div></section>
+
+<style>
+.want{margin-top:clamp(40px,5vw,72px)}.want li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.500fr);gap:6px 40px;padding:24px 0;border-top:1px solid var(--l)}.want p{font-size:clamp(18px,1.800vw,22px);letter-spacing:-.02em;line-height:1.4;color:#fff}
+@media(max-width:700px){.want li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ankit"><div class="in">
+ <h2>You already know Ankit</h2><p class="lead">Small-town boy, mid-level job in Gurgaon, shared flat, 11pm dinner. Nothing terrible has happened to him. He’s just got a few things on his mind, and no idea how to say any of them.</p>
+ <ul class="want">
+  <li><h3>Where he wants to get</h3><p>Somewhere his ideas get used. He’s an assistant category manager at a shopping app. He’s pitched the same deck three times, about why shirts don’t fit Indian men. It’s always next quarter.</p></li>
+  <li><h3>Who he wants</h3><p>Shreya, from the third floor. They split an auto to work every morning. He always takes the sunny side.</p></li>
+  <li><h3>Who he wants to be</h3><p>The son his father describes to customers.</p></li>
+  <li><h3>Where his head goes quiet</h3><p>At a sewing machine he keeps under his bed. It isn’t a plan. Some people run. His father’s a tailor who worked thirty years so his son would never have to touch one, so Ankit hasn’t mentioned it.</p></li>
+ </ul>
+</div></section>
+
+<style>
+.beat{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,72px);padding-top:34px;border-top:4px dashed var(--th)}.beat p{margin-top:8px}.beat i{display:block;font-style:normal;color:var(--ink);margin-top:14px;padding-top:12px;border-top:1px solid var(--l)}
+@media(max-width:860px){.beat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.beat{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px dashed var(--th);padding:0 0 0 22px}}
+</style>
+<section class="band lit"><div class="in">
+ <h2>Every episode pulls the same thread</h2><p class="lead">Ninety seconds to three minutes. Ankit’s voice says one line and stops. The episode happens. Then he finishes it. Here’s what sits in between, in episode 1.</p>
+ <ol class="beat"><li><h3>He means to</h3><p>One message, typed to himself in the morning. Two ticks.</p><i>“Aaj Papa ko bata dena hai.”</i></li><li><h3>Life gets there first</h3><p>Customers, traffic, a boss in a good mood.</p><i>Papa’s telling a customer how well his son’s doing.</i></li><li><h3>Somebody asks</h3><p>It’s always the person he could have told.</p><i>“Theek hai na tu wahan?” “Theek hoon.”</i></li><li><h3>The floor goes</h3><p>One small thing he notices too late. That’s next week’s episode.</p><i>A white shirt, with one button sewn on in blue.</i></li></ol>
+</div></section>
+
+<style>
+.sc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);margin-top:clamp(64px,8vw,112px);align-items:start}.sc .pl{position:sticky;top:20px}
+.sc h3{font-size:clamp(28px,3vw,40px);font-weight:300;letter-spacing:-.04em}.sc .me{display:inline-block;margin:18px 0 26px;padding:12px 16px;border-radius:14px 14px 4px 14px;background:#1b2f6b;color:#fff;font-size:18px;line-height:1.35}.sc .me small{display:block;font-size:14px;color:#c9d5ff;margin-top:3px}
+.scr p{margin:0}.scr .a{color:var(--q);padding:14px 0;max-width:58ch}.scr .d{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:7px 0;align-items:baseline}.scr .d>span{font-size:14px;color:var(--q)}.scr .d b{display:block;font-weight:400;font-size:20px;letter-spacing:-.02em;line-height:1.35}.scr .d small{display:block;font-size:14px;color:var(--q);line-height:1.4;margin-top:1px}
+.scr .cut{margin-top:22px;padding-top:22px;border-top:4px dashed var(--th)}
+.vo{margin:6px 0 16px;padding:18px 0}.vo small{display:block;font-size:14px;color:var(--q);margin-bottom:8px}.vo b{display:block;font-weight:300;color:#fff;font-size:clamp(23px,2.400vw,32px);letter-spacing:-.03em;line-height:1.28}.vo span{display:block;font-size:15px;color:var(--q);margin-top:10px;line-height:1.45}
+@media(max-width:860px){.sc{grid-template-columns:minmax(0,1fr)}.sc .pl{position:relative;top:0}.scr .d{grid-template-columns:64px minmax(0,1fr);gap:10px}.scr .d b{font-size:18px}}
+</style>
+<section class="band" id="scripts"><div class="in">
+ <h2>Three scenes, as we’d shoot them</h2><p class="lead">Nobody in this family says what they mean. They talk about the bus, the thread, the weather in Pune. You’ll hear it anyway.</p>
+ <div id="sc3"></div>
+</div></section>
+
+<style>
+.eps{margin-top:clamp(44px,5vw,72px);position:relative}.eps li{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,1.400fr) minmax(0,1.100fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--l);align-items:start}.eps svg{width:112px;height:auto;display:block;background:#15131b;border-radius:12px}.eps small{display:block;font-size:14px;color:var(--q);margin-bottom:3px}.eps i{font-style:normal;color:var(--ink)}.eps .cp{grid-column:2/-1;color:var(--ink);font-size:19px;font-weight:300;letter-spacing:-.02em;line-height:1.4;margin-top:6px}.eps .h{border-left:4px dashed var(--th);padding-left:16px}
+@media(max-width:900px){.eps li{grid-template-columns:96px minmax(0,1fr)}.eps svg{width:92px}.eps li>:nth-child(n+3){grid-column:2}}
+</style>
+<style>
+.gz{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(40px,5vw,64px) calc(max(5vw,20px)*-1) 0;padding:0 max(5vw,20px) 14px;scroll-padding-left:max(5vw,20px);scrollbar-color:#55555f transparent}
+.gz li{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:#15131b;border-radius:16px;padding:24px;display:flex;flex-direction:column;min-height:500px}.gz li>small{font-size:14px;color:var(--q)}
+.gz .x{color:#fff;font-weight:500;font-size:20px;letter-spacing:-.02em;line-height:1.35;margin-top:8px}.gz .sh{margin:22px 0 auto;padding:20px 0;border-top:1px solid var(--l)}.gz .sh small{display:block;font-size:14px;color:var(--q);margin-bottom:10px}.gz .sh b{display:block;font-weight:300;font-size:26px;letter-spacing:-.03em;line-height:1.28;color:#fff}.gz .sh b+b{margin-top:10px}.gz .sh span{display:block;font-size:15px;color:var(--q);margin-top:16px;line-height:1.45}
+.gz .to{border-top:4px dashed var(--th);padding-top:16px;font-size:15px;line-height:1.45;color:var(--t)}.gz .to small{display:block;color:var(--q);font-size:14px}.gz button{min-height:44px;margin-top:16px;align-self:flex-start;font-size:15px}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:20px}.ctl span{font-size:15px;color:var(--q)}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(48px,6vw,80px)}.how li{border-top:1px solid var(--l);padding-top:20px}.how p{margin-top:10px}@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lines"><div class="in">
+ <h2>He’s only honest in one chat</h2><p class="lead">It’s the one with himself. Every night he types what really happened, and that’s the voice you hear. We get the first line before the episode, when it means nothing. We get the rest at the end, when it does. Each one also works for someone who’s never seen the show.</p>
+ <ol class="gz" id="gz" tabindex="0" aria-label="What he writes at night, all ten"></ol>
+ <div class="ctl"><button class="line" id="gp">Back</button><button id="gn">Next one</button><span id="gw" aria-live="polite"></span></div>
+ <ul class="how">
+  <li><h3>“Karna kuch tha. Ho kuch gaya.”</h3><p>Two lines on screen: what he meant to do, and what he did. It’s the hook and the caption. It’s also a format anyone can fill in, and we’ll ask them to.</p></li>
+  <li><h3>Say it like a voice note</h3><p>No music, no big pauses, no poet’s voice. He’s tired and it’s late. We’d record it on a phone, in a room with the fan on.</p></li>
+  <li><h3>It works without the episode</h3><p>Each one goes out on its own, as a ten-second sound and a plain card for status. Nobody needs the plot to send it. They’ll come looking for the plot after.</p></li>
+  <li><h3>You finish ours</h3><p>On the morning of each episode we post only the first line. People write what comes next, and end it on “theek hoon”. The best one gets read out in Ankit’s voice that week.</p></li>
+ </ul>
+ <p class="lead" style="margin-top:clamp(48px,6vw,80px)"><b>In the last episode there are two voices.</b> Papa says the first line, and Ankit says the rest. Then somebody else says the two words, and the season’s over.</p>
+</div></section>
+
+<section class="band lit" id="season"><div class="in">
+ <h2>Ten episodes, one secret each side</h2><p class="lead">Ankit’s hiding that he hates the job his father’s so proud of. Papa’s hiding his eyes. Each one’s waiting for the other to be okay first. He used to go home twice a year. After episode 5 it’s every Saturday, with a bag of finished shirts, and that’s what loses him the job.</p>
+ <ol class="eps" id="eps"></ol>
+</div></section>
+
+<style>
+.chat{max-width:420px;padding:20px;border-radius:16px;background:#121118;display:grid;gap:12px;margin-top:36px}.chat span{justify-self:end;background:#1b2f6b;color:#fff;border-radius:14px 14px 4px 14px;padding:12px 16px;font-size:19px;line-height:1.35}.chat span small{display:block;text-align:right;font-size:13px;color:#8fb0ff;margin-top:3px}.chat em{font-style:normal;justify-self:start;background:#24222d;border-radius:14px 14px 14px 4px;padding:14px 18px;display:flex;gap:6px}.chat em i{width:9px;height:9px;border-radius:50%;background:var(--th);animation:ty 1.4s infinite}.chat em i:nth-child(2){animation-delay:.2s}.chat em i:nth-child(3){animation-delay:.4s}@keyframes ty{0%,60%,100%{opacity:.3}30%{opacity:1}}.chat strong{justify-self:start;background:#24222d;color:#fff;font-weight:400;font-size:19px;border-radius:14px 14px 14px 4px;padding:12px 16px}.chat u{text-decoration:none;font-size:15px;color:var(--q)}
+.fin .pl .g{filter:none}
+</style>
+<section class="band fin"><div class="in">
+ <h2>Then he sends one to the wrong chat</h2><p class="lead">Episode 9. He’s lost the job, and all day he’s been working out how to say it at home. He types it to himself, the way he always does, and doesn’t look at the name on top.</p>
+ <div class="chat"><u>Papa</u><span>Job chali gayi. Papa ko kaise bataun?<small>10:52 pm, seen</small></span><u>I’ve lost my job. How do I tell Papa?</u><em aria-label="Papa is typing"><i></i><i></i><i></i></em><u>Papa types with one finger. It takes him four minutes. One word comes.</u><strong>Address?</strong><u>In six years he’s never asked where Ankit lives.</u></div>
+ <div id="sc1"></div>
+</div></section>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,5vw,64px)}.path svg{width:60%;max-width:180px;height:auto;display:block;margin-bottom:18px}.path li{border-top:1px solid var(--l);padding-top:22px}.path p{margin-top:8px}.path small{font-size:14px;color:var(--q)}@media(max-width:640px){.path{grid-template-columns:minmax(0,1fr)}.path svg{width:130px}}
+.rl{margin-top:clamp(40px,5vw,64px);columns:2;column-gap:clamp(28px,5vw,80px)}.rl li{padding:14px 0;border-top:1px solid var(--l);break-inside:avoid}@media(max-width:640px){.rl{columns:1}}
+</style>
+<section class="band lit" id="snitch"><div class="in">
+ <h2>A tailor checks the seam. That’s all we need</h2><p class="lead">Ankit gives his father one shirt. For nine episodes, nobody says where it’s from. Papa turns it inside out and runs his thumb down the stitching, because that’s how he reads a shirt now.</p>
+ <ol class="path" id="path"></ol>
+ <ul class="rl"><li>Ankit, Shreya and Faizan wear Snitch, and repeat their clothes like real people do</li><li>No price and no offer, ever. No logo until the last two minutes of the season</li><li>The name is said once in ten episodes, by Faizan</li><li>The founder plays himself, if he’s up for it. He gets the last line of the season, and it’s two words long</li><li>The end card says “A Snitch series”, for two seconds</li></ul>
+</div></section>
+
+<style>
+.mx{margin-top:clamp(40px,5vw,64px)}.mx div{display:grid;grid-template-columns:minmax(118px,1.300fr) repeat(10,minmax(0,1fr));gap:4px;align-items:center;padding:9px 0;border-top:1px solid var(--l)}.mx div>span{color:#fff}.mx div>span small{display:block;color:var(--q);font-size:13px;line-height:1.3}.mx i{height:26px;border-radius:4px;background:#1b1a22}.mx i.y{background:var(--th)}.mx i.v{background:repeating-linear-gradient(135deg,var(--th) 0 3px,#1b1a22 3px 7px)}.mx .hd{border:0;font-size:14px;color:var(--q);text-align:center;font-variant-numeric:tabular-nums}.mx h3{margin:34px 0 10px}@media(max-width:560px){.mx div{grid-template-columns:92px repeat(10,minmax(0,1fr));gap:2px;font-size:15px}.mx i{height:20px}}
+.ph{margin-top:clamp(56px,7vw,96px)}.ph li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 40px;padding:24px 0;border-top:1px solid var(--l)}@media(max-width:640px){.ph li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="make"><div class="in">
+ <h2>Six actors, five places, two short shoots</h2><p class="lead">We follow the people around him, and they’re the same people every time. That’s what keeps it cheap. It’s also why it hurts by episode 7.</p>
+ <div class="mx" id="mx"></div><p class="note" style="margin-top:14px">Solid is on screen. Striped is only a voice or a message.</p>
+ <ol class="ph">
+  <li><h3>Shooting it</h3><p>Two blocks of three days. The shop gets most of the first, the flat and the office most of the second. The voice is half a day in a studio. Actors, not influencers, and we cast the father first.</p></li>
+  <li><h3>Releasing it</h3><p>One a week, same evening, on the main Snitch page and YouTube Shorts. The hook does the reminding.</p></li>
+  <li><h3>Between episodes</h3><p>One question: “Karna kya tha? Ho kya gaya?” What did you mean to do, and what did you do? Men answer in the comments with their own two lines, and we reply like people.</p></li>
+  <li><h3>Men’s Day, 19 November</h3><p>Your last film let a man finally say it out loud. This year, all ten parts play as one film about why it took him so long.</p></li>
+  <li><h3>Make the message real</h3><p>After the finale, the inbox opens. Anyone stuck in the middle of a company with an idea nobody’s read can send it to Snitch. One of them gets the call Ankit got.</p></li>
+  <li><h3>The blue button</h3><p>One white shirt, with one button sewn in blue thread. It goes on sale the week after the finale and never before, so the story stays a story.</p></li>
+  <li><h3>Season two</h3><p>Ankit’s learnt to ask. Season two is what people tell him when he does. Same cast: Shreya’s first month in Pune, Mummy, who’s been the better tailor all along, and Faizan, who notices everything and gets asked nothing.</p></li>
+ </ol>
+</div></section>
+
+<style>.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,80px)}@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}.care{margin-top:clamp(36px,4vw,56px)}.care li{padding:16px 0;border-top:1px solid var(--l)}.care b{display:block}</style>
+<section class="band lit"><div class="in"><div class="split">
+ <div><h2>We’ll be careful with this</h2><ul class="care"><li><b>No suicide or self-harm</b>Not shown, and nothing that could be read as a hint. Nobody goes silent, and nobody’s left alone on a bad night.</li><li><b>Bad news is always a plain fact</b>A lost job. Failing eyes. Said out loud, and answered in the same episode.</li><li><b>No episode should need a warning</b>That’s how we’ve written it. If your team still wants a helpline in a caption, Tele-MANAS, 14416, is ready to go.</li><li><b>Papa’s eyes are real medicine</b>A doctor reads episodes 5 to 10. Episode 5 asks people to get their father’s eyes checked.</li><li><b>Nobody’s the villain</b>Not Papa, not Shreya, not the boss.</li><li><b>Snitch doesn’t rescue him</b>Papa does that, before the phone lights up. The offer comes to a man who’s already okay, and he’s the one who asks after the founder.</li></ul></div>
+ <div><h2>How we’ll know it’s working</h2><ul class="care"><li><b>They come back</b>How many people who finish one episode watch the next.</li><li><b>They send it</b>Shares per 1,000 reached. Mostly to one person.</li><li><b>They finish it</b>Three minutes is long. The hook only works if they get there.</li><li><b>They finish our lines</b>How many second lines people write each week.</li><li><b>They tell us</b>We read for “yeh toh main hoon”. Product clicks aren’t a goal here.</li></ul></div>
+</div></div></section>
+
+<style>
+.end{position:relative;overflow:hidden;padding-bottom:0}.end .lead{margin-bottom:30px}.floor{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));align-items:end;height:clamp(180px,24vw,300px);margin:56px calc(max(5vw,20px)*-1) 0;position:relative}
+.rib{position:relative;background:linear-gradient(to top,#ff9a94,#e0408f 22%,#7650e0 46%,#1d4fd8 72%,transparent)}.rib::after{content:"";position:absolute;inset:0 0 0 62%;background:linear-gradient(90deg,transparent,rgba(5,5,8,.5))}
+@media(max-width:600px){.floor{grid-template-columns:repeat(18,minmax(0,1fr))}.floor .rib:nth-child(n+19){display:none}}
+</style>
+<section class="band end"><div class="in"><h2>Aur aap? Kaise ho?</h2><p class="lead">Take a second with that one. Then tell us when we can shoot episode 1.</p><a class="btn" href="mailto:work@growster.in?subject=Theek%20Hoon">Write to work@growster.in</a></div><div class="floor" id="floor" aria-hidden="true"></div></section>
+</main>
+<script src="/snitch/men/art.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const pic=(k,alt)=>{const f=(b,a)=>svg(800,1000,b,a).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');return`<div class="g">${f(SC[k][0](),alt)}</div><div aria-hidden="true">${f(SC[k][1](),'')}</div>`};
+$('h').innerHTML=pic('button','Papa sews a button on the shirt Ankit is wearing. The thread is blue');
+/* scripts: a string is action, an array is [name, line, subtitle], CUT starts the hook */
+const V=[
+['Ek button dheela tha, Papa ne dekh liya.','Baaki kya dheela hai, maine bataya nahi.','One button was loose, and Papa noticed.','What else is coming loose, I didn’t say.','The friend who went home to say something, and came back without saying it.'],
+['Jis din chhodne gaya tha, usi din promotion mil gaya.','Ab main phone covers ka team lead hoon.','The day I went to quit, they promoted me.','I’m now the team lead for phone covers.','The one who got promoted and went quiet in the group.'],
+['Usne poochha, rukne ka koi reason hai?','Reason uske bagal mein baitha tha. Weather ki baat kar raha tha.','She asked if there was any reason to stay.','The reason was sitting next to her, talking about the weather.','The one who never told her.'],
+['Card pe sabse chhoti line meri thi.','Sabse zyada time usi mein laga.','Mine was the shortest line on the card.','It took the longest to write.','Anyone who’s signed a farewell card and meant something else.'],
+['Papa ko poore Meerut ka size yaad hai.','Unki aankhein kab kharab hui, humein yaad nahi.','Papa remembers the size of everyone in Meerut.','None of us remembers when his eyes went.','Your brother or sister. Then one of you rings home.'],
+['Din mein woh karta hoon jo Papa sabko batate hain.','Raat mein woh, jo main Papa ko nahi bata sakta.','By day I do the thing Papa tells everyone about.','At night, the thing I can’t tell Papa.','The friend with a job, and another job.'],
+['Papa ne aaj pehli baar meri tareef ki.','Bas naam kisi aur ka tha.','Papa praised me today, for the first time.','It just had someone else’s name on it.','Anyone whose father only says it to other people.'],
+['Papa ko pata hai. Mujhe pata hai ki Papa ko pata hai.','Humne chai pee li.','Papa knows. I know that Papa knows.','We drank our chai.','Anyone with a father.'],
+['Poora din socha, Papa ko kaise bataun.','Papa ko hi bhej diya.','I spent all day working out how to tell Papa.','Then I sent it to Papa.','The friend who types for ages and then sends “kuch nahi”.'],
+['Naap lene aaya tha.','Gale laga liya. Number likhna bhool gaye.','I came to take his size.','He hugged me, and forgot to write it down.','Papa.']],TH='Theek hoon.';
+const X=[['Ghar bataane gaya tha.','Button lagwa ke aa gaya.','Went home to tell them. Came back with a button fixed.'],
+['Resign karne gaya tha.','Team lead ban ke aa gaya.','Went in to resign. Came out a team lead.'],
+['11 minute the bolne ke liye.','11 minute kam pad gaye.','Had eleven minutes to say it. Needed twelve.'],
+['Usko rokna tha.','Uska cake order kar diya.','Meant to stop her. Ordered her cake.'],
+['Papa ko doctor ko dikhana tha.','Papa bole, “Theek hoon.”','Meant to take Papa to a doctor. Papa said he’s fine.'],
+['Raat ko sona tha.','Das shirt sil di.','Meant to sleep. Stitched ten shirts.'],
+['Papa se kaam chhupaya tha.','Papa ko pasand aa gaya.','Hid my work from Papa. Papa loved it.'],
+['Flatmate ko tailor bana ke le gaya.','Papa ne haath mila liya.','Passed my flatmate off as a tailor. Then Papa shook his hand.'],
+['Job gayi subah 11 baje.','Papa ko pata chala raat ko 11 baje.','Lost my job at 11 in the morning. Papa knew by 11 at night.'],
+['Papa bina bataye aa gaye.','Bus se.','Papa turned up without telling me. By bus.']];
+const W=['Saturday, Meerut. First visit since Diwali','Monday, the office','Friday, the auto','Her last Friday, the office','The next morning, Meerut','A month of nights, Gurgaon','Saturday, Meerut. His fourth in a row','Sunday, Meerut','Monday, Gurgaon','Tuesday, 6am. Papa comes to him'];
+const op=i=>({o:1,h:[V[i][0]],e:V[i][2],w:'The voice, over black'}),cl=(i,w)=>({h:[V[i][0],V[i][1],TH],e:V[i][2]+' '+V[i][3]+' I’m fine.',w:w||'The voice comes back'});
+const CUT=0,S=[
+{k:'button',t:'1. Button',w:'Papa sewing a button on the shirt Ankit is wearing',m:['Aaj Papa ko bata dena hai.','I’ve got to tell Papa today. He’s quitting his job on Monday.'],l:[
+op(0),'Meerut, a Saturday evening. Ankit hasn’t been home since Diwali. Papa’s measuring a boy for a wedding shirt. He doesn’t look up.',
+['Papa','Bus se aaya?','Did you take the bus?'],['Ankit','Train se.','Train.'],['Papa','Bus sasti padti hai.','Bus is cheaper.'],
+['Boy','Uncle, thoda tight rakhna. Photo aani hai.','Keep it a bit tight, uncle. There’ll be photos.'],['Papa','Khaana bhi khayega, ya sirf photo?','Are you eating too, or only posing?'],
+'Ankit’s by the machine. His hand finds the wheel and turns it, maybe an inch.',
+['Papa','Haath hata. Tel lag jaayega.','Hand off. You’ll get oil on you.'],['Boy','Bhaiya bhi silai karte hain?','Does he stitch too?'],['Papa','Yeh? Gurgaon mein manager hai. AC mein baithta hai.','Him? He’s a manager in Gurgaon. Sits in AC.'],
+'The boy goes. Ankit takes a packet out of his bag.',
+['Ankit','Birthday tha aapka.','It was your birthday.'],['Papa','Tuesday ko tha.','It was on Tuesday.'],
+'Papa opens it. He doesn’t hold the shirt up. He turns it inside out and runs his thumb down the seam, all the way to the hem.',
+['Papa','Silai seedhi hai.','The stitching’s straight.'],
+'Ankit has heard him say that about two shirts in his life.',
+['Papa','Button latak raha hai tera. Idhar aa.','Your button’s hanging. Come here.'],
+'He tries to thread the needle. Misses. Misses again. The tubelight’s right above him.',
+['Ankit','Laao, main','Here, let me'],['Papa','Light kam hai.','The light’s bad.'],
+'He gets it on the fourth go. He sews the button with the shirt still on Ankit, his head almost on his son’s chest. They haven’t stood this close in years.',
+['Ankit','Papa, ek baat thi.','Papa, there was something.'],['Papa','Hil mat.','Don’t move.'],
+'He bites off the thread.',
+['Papa','Theek hai na tu wahan?','You’re all right there, aren’t you?'],['Ankit','Theek hoon.','I’m fine.'],['Papa','Bas. Aur kya chahiye.','Good. What else does a man want.'],
+CUT,'Gurgaon, 1am. He didn’t stay the night. He can’t sleep, so he pulls the sewing machine out from under his bed and runs a straight line down a bit of old cloth. Then another. Faizan’s in the doorway, eating noodles out of the pan.',
+['Faizan','Bata diya ki job chhod raha hai?','Did you tell him you’re quitting?'],'Ankit’s got his shirt off. He’s holding the button under the lamp.',['Ankit','Yeh kaunsa colour hai?','What colour is this?'],['Faizan','Blue. Kyun?','Blue. Why?'],
+'It’s a white shirt. His father has been a tailor for thirty years.',cl(0)]},
+{k:'auto',t:'3. 11 Minute',w:'Shreya and Ankit in the back of an auto, with a letter between them',m:['Aaj Shreya ko bol dena hai.','I’ve got to tell Shreya today.'],l:[
+op(2),'8:40am. They split an auto to work. It takes eleven minutes. He’s on the side with the sun in his eyes.',
+['Shreya','Yeh printer mein reh gaya tha.','You left this in the printer.'],'His resignation letter, folded in four.',
+['Ankit','Kab mila?','When did you find it?'],['Shreya','Wednesday ko.','Wednesday.'],['Ankit','Aaj Friday hai.','It’s Friday.'],['Shreya','Haan. Mujhe laga tu maangega.','Yeah. I thought you’d ask for it.'],
+'He puts it in his pocket.',
+['Shreya','“Sincerely” galat likha hai.','You’ve spelt “sincerely” wrong.'],'He laughs. She’s looking at the road.',
+['Shreya','Pune se call aaya tha.','Pune called.'],['Ankit','Kya bola?','What did they say?'],['Shreya','Haan bola.','They said yes.'],
+'Red light. Ninety on the counter. A kid holds up roses. Ankit says no before she can turn her head.',
+['Ankit','Accha hai yaar. Pune ka weather mast hai.','That’s good. Pune’s got nice weather.'],['Shreya','Weather.','Weather.'],['Ankit','Matlab, growth bhi hogi.','I mean, there’ll be growth too.'],
+['Shreya','Koi reason hai ki main na jaun?','Is there any reason I shouldn’t go?'],
+'Fourteen. Thirteen. Twelve.',
+['Ankit','Auto akele mehenga padega.','The auto’s going to cost me double.'],
+'She waits, in case there’s more. It goes green.',
+['Shreya','Tu theek hai?','Are you okay?'],['Ankit','Main? Theek hoon.','Me? I’m fine.'],['Shreya','Haan. Tu toh hamesha hota hai.','Yeah. You always are.'],
+CUT,'She pays her half. She’s never had exact change before.',['Shreya','Hisaab barabar.','We’re even.'],
+'In the lift, every phone buzzes at once. It’s the email about Shreya’s last day. She sent it to HR at 8:31. They’d got into the auto at 8:40.',cl(2)]},
+{k:'seam',t:'7. Haath',w:'Papa reading a seam with his thumb while Ankit stands behind him',m:['Aaj pakda nahi jaana hai.','I can’t get caught today.'],l:[
+op(6),'Papa can’t see well enough to work now. For a month Ankit has stitched the orders at night in Gurgaon and brought them home on Saturdays. Papa’s been told somebody’s helping out.',['Papa','Har Saturday aa jaata hai aajkal. Job hai na?','You’re here every Saturday now. You’ve still got a job?'],['Ankit','Haan. Ghar ki yaad aati hai.','Yeah. I miss home.'],['Papa','Pehle nahi aati thi?','You didn’t before?'],'He’s got one of the shirts on his lap, inside out.',
+['Papa','Yeh kisne siya hai?','Who stitched this?'],['Ankit','Kyun, kuch gadbad hai?','Why, is something wrong?'],['Papa','Poochha kisne siya hai.','I asked who stitched it.'],['Ankit','Ek ladka hai. Gurgaon mein.','There’s this guy. In Gurgaon.'],['Papa','Kitna leta hai?','What does he charge?'],['Ankit','Zyada nahi.','Not much.'],
+'Papa’s thumb goes down the seam and stops at the cuff.',
+['Papa','Yahan do baar lock kiya hai. Ab koi nahi karta.','He’s locked it twice here. Nobody does that now.'],['Ankit','Aap karte ho.','You do.'],['Papa','Main toh purana aadmi hoon.','I’m an old man.'],
+'The fan. The tea’s getting a skin on it.',
+['Papa','Seekha kahan se?','Where’d he learn?'],['Ankit','Ghar pe. Dekh dekh ke.','At home. Just watching.'],['Papa','Baap ne roka nahi?','His father didn’t stop him?'],['Ankit','Roka tha.','He did.'],
+'Papa folds the shirt. It doesn’t need that much folding.',
+['Papa','Usko bolna, haath accha hai uska.','Tell him he’s got good hands.'],
+'Ankit picks up the tea glasses, so he’ll have something to carry.',
+['Ankit','Bol dunga.','I’ll tell him.'],['Papa','Kya hua?','What’s wrong?'],['Ankit','Kuch nahi. Theek hoon.','Nothing. I’m fine.'],
+CUT,'He’s almost through the curtain.',['Papa','Kal le aana usko. Milna hai mujhe.','Bring him tomorrow. I want to meet him.'],cl(6)]},
+{k:'tape',t:'10. Naap',w:'Papa measuring Ankit’s chest at dawn, wearing the shirt Ankit gave him',m:['Aaj Ankit ka naap lena hai.','I’ve got to take Ankit’s measurements today. It’s the first message Papa has ever sent himself.'],l:[
+'This one opens without the voice, and you notice.','Gurgaon, six in the morning. The bell. Papa’s on the landing with a cloth bag, in the shirt that’s been in its packet since episode 1.',
+['Papa','Bus se aaya hoon.','I took the bus.'],'He takes the tape from round his neck.',['Papa','Khada ho. Seedha.','Stand up. Straight.'],
+'Shoulder. Sleeve. He does it by touch.',
+['Papa','Shoulder gir gaya hai tera.','Your shoulder’s dropped.'],
+'He puts the tape round Ankit’s chest, and his arms have to go with it. He doesn’t read the number. He doesn’t take his arms away.',
+['Papa','Job gayi?','So the job’s gone?'],['Ankit','Haan, Papa.','Yeah, Papa.'],['Papa','Meri aankhein ja rahi hain.','My eyes are going.'],'He’s never said it out loud before. He says it like he’s telling him the price of thread.',
+'They stay there. Faizan, in the kitchen, turns the gas down so the kettle won’t whistle.',
+CUT,['Papa','Chal. Machine nikaal. Dhaaga tu daal.','Come on. Get the machine out. You do the thread.'],
+cl(9,'Papa says the first line. Ankit says the rest'),
+CUT,'It feels like the end. Then Ankit’s phone lights up. Instagram. Faizan gets to it first.',
+['Faizan','Bhai. Snitch ke founder ka message hai.','Bro. It’s a message from the founder of Snitch.'],['Ankit','Mujhe kyun?','Why me?'],['Faizan','Tera email. Jo draft mein pada tha.','Your email. The one sitting in drafts.'],['Ankit','Maine bheja hi nahi.','I never sent it.'],['Faizan','Haan. Maine bheja.','Yeah. I did.'],
+'Next morning, a video call. Ankit’s in the white shirt with the blue button. Papa’s sitting just out of frame, pretending he isn’t listening. The founder has the email open. Thirty years of a tailor’s order books, and what they say about why shirts don’t fit. He wants Ankit to come and head the shirt category at Snitch. What his father did for Meerut, for everyone.',
+['Papa','Duniya ka size kya hai?','What size is the world?'],
+['Ankit','Wahi toh pata karna hai, Papa.','That’s what I’ve got to find out, Papa.'],'The founder laughs. Papa has already turned up the hem of his own shirt. His thumb goes down the seam, like it did in episode 1. This time we see the label.',
+['Papa','Silai toh seedhi hai inki. Collar main dikha dunga.','Well, their stitching’s straight. I’ll show them how to do a collar.'],
+'They’ve said their thank yous. Ankit’s thumb is over the red button.',
+['Ankit','Sir, thoda weird lagega. Par yeh poochhna maine abhi abhi seekha hai.','Sir, this’ll sound weird. But it’s something I’ve only just learnt to ask.'],['Ankit','Aap kaise ho, sir?','How are you, sir?'],
+'The founder smiles.',['Founder','Theek hoon.','I’m fine.'],'Ankit grins. He knows that one. Black.']}];
+const scr=s=>`<article class="sc"><div class="pl">${pic(s.k,s.w)}</div><div><h3>${s.t}</h3><p class="me">${s.m[0]}<small>${s.m[1]}</small></p><div class="scr">${s.l.map((l,i)=>l===CUT?'':l.h?`<div class="vo"><small>${l.w}</small>${l.h.map(x=>`<b>${x}</b>`).join('')}<span>${l.e}</span></div>`:(s.l[i-1]===CUT?'<div class="cut"></div>':'')+(typeof l==='string'?`<p class="a">${l}</p>`:`<div class="d"><span>${l[0]}</span><p><b>${l[1]}</b><small>${l[2]}</small></p></div>`)).join('')}</div></div></article>`;
+$('sc3').innerHTML=S.slice(0,3).map(scr).join('');$('sc1').innerHTML=scr(S[3]);
+
+$('eps').innerHTML=[['Button','Aaj Papa ko bata dena hai','Papa asks with his head an inch from Ankit’s chest.','The button’s sewn on in the wrong colour.'],
+['Notice','Aaj resign kar dena hai','His boss makes him team lead before he can open his mouth. Of phone covers. “Ghar pe bata. Papa khush honge.” Then, “Khush nahi hai?”','The resignation letter isn’t in his bag. It’s not in the printer either.'],
+['11 Minute','Aaj Shreya ko bol dena hai','She gives him ninety seconds and a reason. He talks about the weather.','She’d resigned before she got in.'],
+['Cake','Aaj usko rok lena hai','HR puts him in charge of her farewell. Everyone writes her a paragraph. He writes “All the best”. She reads the card twice.','Mummy calls. “Ghar aa sakta hai? Papa ko mat bolna maine bulaya.”'],
+['White','Aaj Papa ko doctor ko dikhana hai','A needle’s gone through Papa’s finger. Ankit holds up his own shirt and asks what colour the thread is. “White.” Nobody speaks. “Theek hoon main.” This time it’s Papa.','It’s glaucoma. What’s gone won’t come back. At home, Mummy opens a cupboard. She’s been stitching his orders for two years.'],
+['Double Shift','Aaj das shirt poori karni hain','He takes Papa’s orders back to Gurgaon and stitches them at night. Every Saturday he skips work to carry them home. Shreya rings from Pune and hears it. “Yeh awaaz kaisi hai?” “Fan hai. Theek hoon.” Papa’s old order books are open next to him: thirty years of real men’s sizes, and none of them match the chart at work. That’s the deck. He writes it up as an email to the founder of Snitch, and leaves it in drafts.','One shirt comes back. Papa wants to know who made it.'],
+['Haath','Aaj pakda nahi jaana hai','The best thing his father’s ever said to him, meant for somebody else.','“Kal le aana usko.”'],
+['Ladka','Aaj Faizan tailor hai','Faizan pretends to be the tailor. Papa shakes his hand, finds no needle marks on it, and gives him tea anyway. Then he takes a glass from Ankit, and feels his fingertips.','Papa says nothing. The boss calls about the Saturdays. “Kal aa jaana. Baat karni hai.”'],
+['Seen','Aaj kisi se baat nahi karni','He’s missed four working Saturdays in a row. The job’s gone by eleven. He takes the auto home and pays for both halves.','He types “Job chali gayi. Papa ko kaise bataun?” and sends it to Papa. One word comes back: “Address?” Faizan, next door, has found the email in drafts.'],
+['Naap','Aaj Ankit ka naap lena hai','Papa doesn’t ask if he’s okay. He asks if the job’s gone, and then tells him about his own eyes. Nobody has to say “theek hoon”.','The founder of Snitch calls. He wants Ankit to head shirts. Before he hangs up, Ankit asks how he is. “Theek hoon.”']].map((e,i)=>`<li>${OBJ[i]}<div><small>${W[i]}</small><h3>${i+1}. ${e[0]}</h3><i>“${e[1]}.”</i><small style="margin-top:8px">${X[i][2]}</small></div><div><small>${i===9?'The answer':'The moment'}</small>${e[2]}</div><div class="h"><small>${i===9?'The end':'The hook'}</small>${e[3]}</div><p class="cp">${V[i][0]}<br>${V[i][1]}<br>${TH}</p></li>`).join('');
+
+const shirt=(f,x='')=>`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 24L30 44L8 96L40 110L48 88V184H152V88L160 110L192 96L170 44L130 24L100 52Z" fill="${f}"/><path d="M130 40Q140 110 126 184H152V88L160 110L192 96L170 44Z" fill="#000" opacity=".12"/><path d="M70 24L100 52L130 24L138 34L112 66L100 54L88 66L62 34Z" fill="#fff" opacity=".28"/>${x}</svg>`;
+$('path').innerHTML=[[shirt('#2f9a82','<path d="M56 92V178" stroke="#dff5ef" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>'),'Episode 1','“Silai seedhi hai”','A late birthday gift. It’s the biggest compliment Papa has.'],['<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="36" y="30" width="128" height="154" rx="6" fill="#2f9a82"/><path d="M72 30L100 62L128 30L140 40L112 76L100 64L88 76L60 40Z" fill="#62bba7"/><path d="M100 66V184" stroke="#237a67" stroke-width="3"/><rect x="26" y="20" width="148" height="172" rx="8" fill="#cfd6ee" opacity=".38"/><path d="M40 34L70 180M52 30L66 96" stroke="#fff" stroke-width="5" opacity=".7"/></svg>','Episode 5','Still in its packet','Mummy says he’s keeping it “kisi acche din ke liye”. For some good day.'],[shirt('#2f9a82','<path d="M66 52Q50 120 62 176M134 52Q150 120 138 160" stroke="#f2c84b" stroke-width="9" fill="none"/>'),'Episode 10','He wears it on the bus','His son’s lost his job, so he puts on the good shirt. The next morning he’s still in it for the call, and we finally see the label.']].map(p=>`<li>${p[0]}<small>${p[1]}</small><h3>${p[2]}</h3><p>${p[3]}</p></li>`).join('');
+
+const M=[['Ankit','','yyyyyyyyyy'],['Papa','','y...y.yyvy'],['Mummy','','...vy.yy..'],['Shreya','','.yyy.v....'],['Faizan','flatmate','y....y.yyy'],['Rajat','boss','.y.y...vy.']],L=[['The shop','home’s upstairs','y...y.yy..'],['The flat','','y....y..yy'],['The office','','.yyy....y.'],['The auto','','..y.....y.'],['A clinic','','....y.....']];
+const row=r=>`<div><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span>${[...r[2]].map(c=>`<i class="${c}"></i>`).join('')}</div>`,nums='<div class="hd"><span></span>'+Array.from({length:10},(_,i)=>`<b>${i+1}</b>`).join('')+'</div>';
+$('mx').innerHTML=nums+M.map(row).join('')+'<h3>Where</h3>'+L.map(row).join('');
+document.querySelectorAll('.mx i').forEach(e=>{if(e.className==='.')e.className=''});
+$('gz').innerHTML=V.map((v,i)=>`<li><small>Episode ${i+1}, first three seconds</small><p class="x">${X[i][0]}<br>${X[i][1]}</p><div class="sh"><small>How it closes</small><b>${v[0]}</b><b>${v[1]}</b><b>${TH}</b><span>${v[2]} ${v[3]} I’m fine.</span></div><div class="to"><small>Who you’ll send it to</small>${v[4]}</div><button class="line" data-c="${i}">Copy the lines</button></li>`).join('');
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=V[b.dataset.c];navigator.clipboard.writeText(v[0]+'\n'+v[1]+'\n'+TH).then(()=>{b.textContent='Copied'},()=>{b.textContent='Couldn’t copy. Select it instead'});setTimeout(()=>b.textContent='Copy the lines',2200)});
+const gz=$('gz'),st=()=>gz.children[1].offsetLeft-gz.children[0].offsetLeft,end=()=>gz.scrollLeft+gz.clientWidth>=gz.scrollWidth-4,go=d=>gz.scrollTo({left:d>0&&end()?0:(Math.round(gz.scrollLeft/st())+d)*st(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),up=()=>{$('gn').textContent=end()?'From the top':'Next one';$('gw').textContent=end()?'All ten':Math.round(gz.scrollLeft/st())+1+' of 10'};
+$('gn').onclick=()=>go(1);$('gp').onclick=()=>go(-1);gz.addEventListener('scroll',up,{passive:true});up();gz.onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
+$('floor').innerHTML=Array.from({length:36},(_,i)=>`<div class="rib" style="height:${Math.round(34+24*Math.sin(i/3.6+2)+i*1.1)}%"></div>`).join('');
+}</script></body></html>
