@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launde Lapaade for Snitch</title>
+<link rel="icon" href="/favicon.svg">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Geist;src:url(/site/a/Geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ease:cubic-bezier(.2,.8,.2,1);--pink:#ff0080;--t:#d4d4da;--q:#a9a9b4;--l:#26262e;--ink:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#050508;color:var(--t);font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(72px,10vw,136px) max(5vw,20px)}.in{max-width:1240px;margin:auto}
+.lit{background:#fff;--ink:#0a0a0a;--t:#4d4d4d;--q:#6e6e6e;--l:#e4e4e4;color:var(--t)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{color:var(--ink);font-weight:300;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(48px,7.400vw,104px);letter-spacing:-.06em;line-height:.94}h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
+h3{color:var(--ink);font-weight:400;font-size:clamp(22px,2.200vw,28px);letter-spacing:-.03em;line-height:1.2}
+.lead{max-width:56ch;margin-top:22px}.note{font-size:14px;color:var(--q);line-height:1.5}a{color:inherit;text-underline-offset:3px}
+b,strong{font-weight:500;color:var(--ink)}
+button,.btn{font:500 16px/1 Geist,system-ui,sans-serif;border:0;border-radius:8px;min-height:48px;padding:0 22px;background:#fff;color:#0a0a0a;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:opacity .25s var(--ease)}
+button:hover,.btn:hover{opacity:.84}:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+button.line{background:none;color:#fff;box-shadow:inset 0 0 0 1px #55555f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{position:absolute;inset:0 0 auto;z-index:3;padding:24px max(5vw,20px)}.top .in{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top img{width:132px;display:block}.top nav{display:flex;gap:26px;font-size:15px}.top nav a{text-decoration:none;color:var(--t);padding:10px 0}.top nav a:hover{color:#fff}
+.hero{min-height:min(100vh,880px);display:grid;align-items:center;padding-top:112px;padding-bottom:56px}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .lead{margin:24px 0 30px;max-width:38ch}
+.pic{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#4a3ab0}.pic>svg{width:100%;height:100%;display:block}
+.glass{position:absolute;inset:0 0 0 54%;display:flex}
+.glass i{flex:1;position:relative;background-repeat:no-repeat;transition:opacity 1.1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.glass i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(5,5,8,.12) 45%,rgba(5,5,8,.66))}
+.open .glass i{opacity:0}.cap{margin-top:16px;color:var(--q);min-height:3.100em}.cap b{display:block;font-weight:400;color:#fff}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.hero{padding-top:104px;min-height:0}.hero .lead{max-width:48ch}}
+</style>
+<header class="top"><div class="in"><a href="/"><img src="/brand/growster-logo-white.svg" alt="Growster home"></a><nav aria-label="On this page"><a href="#flat">The flat</a><a href="#pilot">The pilot</a><a href="#season">The season</a><a href="#ours">Our take</a><a href="#scale">Scaling it</a></nav></div></header>
+<main>
+<section class="band hero"><div class="in">
+ <div><h1>Launde Lapaade</h1><p class="lead">A series for Snitch Quick about three flatmates who say “kuch nahi yaar” to everything, and the friends who stop believing it.</p>
+ <button id="frame" aria-pressed="false">Make the frame bigger</button></div>
+ <figure><div class="pic" id="pic"></div><figcaption class="cap" id="cap" aria-live="polite"></figcaption></figure>
+</div></section>
+
+<style>
+.say{display:grid;margin-top:clamp(40px,5vw,72px)}.say li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.300fr);gap:24px;padding:22px 0;border-top:1px solid var(--l);align-items:baseline}
+.say q{quotes:none;color:var(--q);font-size:clamp(19px,2.200vw,28px);letter-spacing:-.03em;line-height:1.2}.say span{color:#fff;font-size:clamp(19px,2.200vw,28px);letter-spacing:-.03em;line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);margin-top:clamp(40px,5vw,72px)}
+.big{font-weight:200;font-size:clamp(68px,10vw,136px);letter-spacing:-.065em;line-height:.9;color:var(--ink);display:block;margin-bottom:18px}
+.two p{max-width:44ch}.two .note{margin-top:10px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.say li{gap:4px;grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="in">
+ <h2>Indian boys don’t say it. They do it.</h2>
+ <p class="lead">Nobody in a boys’ flat says “I’m worried about you”. Care turns up as an action, usually with an insult attached. That’s the whole show.</p>
+ <ul class="say">
+  <li><q>I’m worried about you.</q><span>He makes terrible khichdi and stands there till you finish it.</span></li>
+  <li><q>You deserve something nice.</q><span>He takes your phone and orders for you, because you never will.</span></li>
+  <li><q>I know you better than you think.</q><span>“3XL. Kapde main hi sukhata hoon, bhai.”</span></li>
+ </ul>
+ <div class="two">
+  <div><span class="big">16%</span><p>of young men say they’d first talk to someone they trust when something feels heavy.</p><p class="note"><a href="https://rohininilekaniphilanthropies.org/?p=3537">Dil, Dosti, Data 2</a>, July 2026. An opt-in poll of 3,072 young Indians, so read it as direction.</p></div>
+  <div><span class="big">60 min</span><p>is how fast Snitch Quick turns up when someone needs it. It’s also what a good friend does. Rivals can copy the speed. They can’t copy the friend.</p></div>
+ </div>
+</div></section>
+
+<style>
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(18px,2.500vw,32px);margin-top:clamp(40px,5vw,64px)}
+.cast .p{border-radius:16px;overflow:hidden;aspect-ratio:1;display:block;margin-bottom:18px}.cast .p svg{width:100%;height:100%;display:block}
+.cast p{margin-top:8px}.cast .w .p{aspect-ratio:3/2}
+@media(max-width:700px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}.cast li{font-size:16px;line-height:1.45}.cast .p,.cast .w .p{aspect-ratio:1}}@media(max-width:430px){.cast{grid-template-columns:minmax(0,1fr)}.cast .p,.cast .w .p{aspect-ratio:3/2}}
+</style>
+<section class="band lit" id="flat"><div class="in">
+ <h2>Three boys, and three women who see through them</h2>
+ <p class="lead">Everyone in the flat is known for one thing and hiding another. None of the women is a love interest.</p>
+ <ul class="cast" id="cast"></ul>
+</div></section>
+
+<style>
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:clamp(36px,4vw,56px) calc(max(5vw,20px)*-1) 0;padding:0 max(5vw,20px) 14px;scroll-padding-left:max(5vw,20px);scrollbar-color:#55555f transparent}
+.reel li{flex:0 0 min(300px,76vw);scroll-snap-align:start}.reel svg{width:100%;height:auto;border-radius:16px;display:block}
+.reel .who{display:block;font-size:14px;color:var(--q);margin:14px 0 2px}.reel .hi{display:block;color:#fff;font-size:19px;letter-spacing:-.02em;line-height:1.3}.reel .en{display:block;font-size:15px;margin-top:6px;line-height:1.45}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}.ctl span{color:var(--q);font-size:15px;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="pilot" style="padding-top:clamp(72px,10vw,136px)"><div class="in">
+ <h2>The pilot: Main Hoon Nahi</h2>
+ <p class="lead">Vishal is Employee of the Year. HR needs one photo of him by evening. There are 4,212 on his phone and he isn’t in any of them, because he’s the one who takes them.</p>
+ <ol class="reel" id="reel" tabindex="0" aria-label="Pilot storyboard"></ol>
+ <div class="ctl"><button class="line" id="prev">Back</button><button id="next">Next scene</button><span id="where"></span></div>
+ <p class="lead">The shirt arrives, it fits, and he still hides behind a plant. His friends are what get him into the frame. <b>The brand turns up. The friendship does the work.</b></p>
+</div></section>
+
+<style>
+.song{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));align-items:end;height:clamp(200px,30vw,360px);margin-top:36px;cursor:pointer;border-radius:0}
+.rib{position:relative;transform-origin:bottom;background:linear-gradient(to top,var(--a),var(--b) 22%,var(--c) 46%,var(--d) 72%,transparent)}
+.rib::after{content:"";position:absolute;inset:0 0 0 62%;background:linear-gradient(90deg,transparent,rgba(5,5,8,.5))}
+.day{--a:#ff9a94;--b:#e0408f;--c:#7650e0;--d:#1d4fd8}.dawn{--a:#ffd2a0;--b:#ff9478;--c:#e0609a;--d:#8a4fb8}.night{--a:#7f8cff;--b:#4a52d8;--c:#2f35a8;--d:#1d2272}
+.song .rib{opacity:.34;transition:opacity .25s var(--ease)}.song .on{opacity:1}
+</style>
+<section class="band" style="padding-top:0;padding-bottom:0"><div class="in">
+ <h2>It already has a title track</h2><p class="lead">Thirty seconds, first cut. Each rib is half a second of the song, as loud as it’s tall.</p>
+ <div class="ctl"><button id="play">Play the track</button><span id="time">0:00 of 0:30</span></div>
+ <div class="song" id="song" aria-hidden="true"></div><audio id="au" src="/snitch/ip/track.mp3" preload="metadata"></audio>
+</div></section>
+
+<style>
+.eps{margin-top:clamp(36px,4vw,56px)}.eps li{display:grid;grid-template-columns:2.200em minmax(0,1.150fr) minmax(0,1fr) minmax(0,1.150fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--l);align-items:baseline}
+.eps .n{font-variant-numeric:tabular-nums;color:var(--q)}.eps .s{color:var(--ink)}.eps .hd{font-size:14px;color:var(--q);padding:0 0 12px;border:0}
+@media(max-width:760px){.eps li{grid-template-columns:1.800em minmax(0,1fr)}.eps .hd{display:none}.eps li>:nth-child(n+3){grid-column:2}.eps .k::before{content:"Snitch Quick: ";color:var(--q)}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px);margin-top:clamp(56px,7vw,96px)}.rules li{padding:14px 0;border-top:1px solid var(--l)}.rules h3{margin-bottom:18px}
+@media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lit" id="season"><div class="in">
+ <h2>Twelve episodes, twelve things nobody says</h2>
+ <p class="lead">Each one opens on a silly problem, lands on something true and ends on a hook. Underneath runs one question: what happens to three boys when one of them has to leave?</p>
+ <ol class="eps" id="eps"><li class="hd"><span></span><span>Episode</span><span>What he can’t say</span><span>How Snitch Quick turns up</span></li></ol>
+ <div class="rules"><div><h3>What the brand does</h3><ul><li>Turns up once an episode, for a few seconds</li><li>Almost always because one friend is doing something for another</li><li>Dresses the cast, without a close-up</li><li>Signs off with a two-second end card</li></ul></div>
+ <div><h3>What it never does</h3><ul><li>Mention a price, an offer or a sale</li><li>Fix the man. His friends do that</li><li>Race a rider or joke about one</li><li>Laugh at Vishal’s body. We laugh at the plant</li></ul></div></div>
+</div></section>
+
+<style>
+.pair{margin-top:clamp(36px,4vw,56px)}.pair li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:24px 0;border-top:1px solid var(--l)}.pair small{display:block;font-size:14px;color:var(--q);margin-bottom:4px}
+.ttl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}.roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:16px;overflow:hidden}.roll svg{display:block;width:100%;height:auto}.soon{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:10px;background:#15151c;color:var(--q);font-size:15px;line-height:1.3}
+@media(max-width:760px){.ttl{grid-template-columns:minmax(0,1fr)}.pair li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ours"><div class="in">
+ <div class="ttl"><div><h2>Our take: give Vishal his own account</h2><p class="lead">It’s called “Photo by Vishal”. Every picture is of somebody else, and he’s only ever a thumb in the corner. It opens a week before episode 1 with eight photos already up, and the captions never explain it.</p>
+ <p class="lead">The night episode 1 ends, he posts the first photo with himself in it.</p>
+ <div class="ctl"><button id="post" class="line" aria-pressed="false">Skip to that night</button></div></div><div><div class="roll" id="roll"></div><p class="cap" id="rcap" aria-live="polite"></p></div></div>
+ <ul class="hr" style="margin-top:clamp(56px,7vw,88px)">
+  <li><h3>What goes up</h3><p>Two photos a week from inside the story: the khichdi, the Goa on the terrace, Bobby pretending he didn’t pose. Captions are four words long.</p></li>
+  <li><h3>What people do with it</h3><p>They tag the friend who takes every photo. Snitch Quick asks to see him, and the best ones go up on the page.</p></li>
+  <li><h3>What keeps it honest</h3><p>The bio says he’s a character from Launde Lapaade, presented by Snitch Quick. Nobody’s being fooled. They’re in on it.</p></li></ul>
+</div></section>
+
+<style>
+.hr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(40px,5vw,64px)}.hr li{border-top:1px solid var(--l);padding-top:20px}.hr p{margin-top:10px}.hr .m{color:var(--q);font-size:15px}
+@media(max-width:760px){.hr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="in">
+ <h2>And one without a script: Ghanta Karega</h2>
+ <p class="lead">“Ghanta” is an hour. It’s also what your friend says when you tell him you’ll do it tomorrow. Three real friends, one thing he’s been putting off, sixty minutes on the clock. No actors, no prank, no prize.</p>
+ <ul class="hr">
+  <li><h3>Papa ko call</h3><p>Call your father and keep him talking for ten minutes. You can’t ask for Mummy and you can’t ask for money.</p><p class="m">Ends when Papa says “aur bata”.</p></li>
+  <li><h3>Speaker wapas</h3><p>Return the speaker you borrowed from a friend you stopped talking to. Two years ago. It’s in the cupboard.</p><p class="m">Ends at his door, before we hear a word.</p></li>
+  <li><h3>Ek gaana suna</h3><p>There are forty songs in his notes app. His friends have never heard one. They’ve booked the terrace.</p><p class="m">Ends with the worst backing vocals in the city.</p></li>
+ </ul>
+ <div class="two"><div><h3>The bits that come back</h3><p class="lead" style="margin-top:12px">He says “kar lunga”. They say “ghanta”. The clock starts. One friend helps, one friend makes it worse. It ends on “kar liya”.</p></div>
+ <div><h3>Why it’s yours</h3><p class="lead" style="margin-top:12px">The sixty minutes are the format, so nobody has to mention delivery. It’s cheap to shoot, it works in all five cities, and viewers can nominate the friend who needs it.</p></div></div>
+</div></section>
+
+<style>
+.lanes{margin-top:clamp(40px,5vw,64px)}.lane{padding:18px 0 0;border-bottom:1px solid var(--l)}.lane .t{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.wk{display:grid;grid-template-columns:repeat(35,minmax(0,1fr));align-items:end;height:108px;margin-top:6px}.ax{position:relative;height:34px;font-size:14px;color:var(--q)}.ax span{position:absolute;top:10px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(48px,6vw,80px)}.steps li{border-top:1px solid var(--l);padding-top:18px}.steps p{margin-top:10px}.steps .g{margin-top:16px;color:#fff}.steps small{display:block;font-size:14px;color:var(--q)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.wk{height:80px}}
+</style>
+<section class="band" id="scale"><div class="in">
+ <h2>How it grows past one season</h2>
+ <p class="lead">Each rib is a week, and its height is how many posts go out. Together they make 164 posts in 35 weeks, and the Snitch Quick page never goes quiet.</p>
+ <div class="lanes" id="lanes"></div>
+ <ol class="steps">
+  <li><h3>Prove it</h3><p>Shoot the pilot before we lock the cast. Show it to real groups of friends, in a room, and watch their faces.</p><p class="g"><small>Go ahead if</small>someone in the room points at his friend.</p></li>
+  <li><h3>Season one</h3><p>Weeks 1 to 13 on Snitch Quick, with Vishal’s account running alongside from the first day.</p><p class="g"><small>Go ahead if</small>shares per 1,000 reached keep climbing after the week 4 baseline.</p></li>
+  <li><h3>Five cities</h3><p>Ghanta Karega fills the gap between seasons: Bengaluru, Delhi, Gurugram, Hyderabad and Ahmedabad, two hours with friends in each.</p><p class="g"><small>Go ahead if</small>people are nominating friends without being asked.</p></li>
+  <li><h3>The empty room</h3><p>Season one ends with Shubham gone and the doorbell ringing. Season two opens with the question: who takes the room? We cast him from the comments.</p><p class="g"><small>Go ahead if</small>people finish the finale and ask for more.</p></li>
+ </ol>
+</div></section>
+
+<style>
+.cal{margin-top:clamp(36px,4vw,56px)}.cal li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px 32px;padding:26px 0;border-top:1px solid var(--l)}.cal dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px}.cal dt{font-size:14px;color:var(--q)}.cal dd{color:var(--ink);line-height:1.35}
+@media(max-width:760px){.cal li{grid-template-columns:minmax(0,1fr)}.cal dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band lit"><div class="in">
+ <h2>The first four weeks</h2>
+ <p class="lead">Three short parts, then the full episode on Sunday. Everything goes out between 8pm and midnight, when <a href="https://about.fb.com/news/2026/03/social-feeds-are-powering-indias-micro-drama-boom-meta-ormax-report/">micro-drama viewing peaks</a>. Parts run 30 to 60 seconds. Sunday runs longer on purpose, because people forward whole stories.</p>
+ <ol class="cal" id="cal"></ol>
+</div></section>
+
+<style>.make .rules{margin-top:clamp(36px,4vw,56px)}.make dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.600fr);gap:20px;padding:16px 0;border-top:1px solid var(--l)}.make dt{color:var(--ink)}</style>
+<section class="band lit make" style="padding-top:0"><div class="in">
+ <h2>One flat, shot in blocks</h2>
+ <div class="rules"><div><h3>Six weeks to launch, then blocks</h3><dl>
+  <div><dt>First two weeks</dt><dd>Casting, in threes. We’re looking for people who are already friends, then testing them as Vishal, Shubham and Bobby.</dd></div>
+  <div><dt>Third week</dt><dd>One-day pilot shoot with the favourite trio.</dd></div>
+  <div><dt>Fourth week</dt><dd>Edit, room test, your notes. Cast locked.</dd></div>
+  <div><dt>Last two weeks</dt><dd>Shoot episodes 2 to 4 and the six intros. Four episodes are in the bank on launch day.</dd></div>
+  <div><dt>After launch</dt><dd>Two more blocks of four episodes, same flat, same crew. What the audience shares in one block shapes the next.</dd></div></dl></div>
+ <div><h3>How we’ll know</h3><dl>
+  <div><dt>Shares</dt><dd>The one that matters most. Sent to one particular friend, per 1,000 people reached.</dd></div>
+  <div><dt>Completion</dt><dd>Do they stay for the hook at the end of each part?</dd></div>
+  <div><dt>Followers</dt><dd>Do they come back on Wednesday?</dd></div>
+  <div><dt>Saves and comments</dt><dd>Tagged names, and “this is literally you”.</dd></div></dl><p class="note" style="margin-top:14px">Weeks 1 to 4 set the baseline. We fix targets with you for the weeks after.</p></div></div>
+</div></section>
+
+<style>
+.end{position:relative;overflow:hidden;padding-bottom:0}.end .lead{margin-bottom:30px}.floor{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));align-items:end;height:clamp(180px,24vw,300px);margin:56px calc(max(5vw,20px)*-1) 0;position:relative}
+.ham{position:absolute;left:0;bottom:6px;width:64px;animation:run 16s linear infinite}@keyframes run{from{transform:translateX(-80px)}to{transform:translateX(100vw)}}@media(prefers-reduced-motion:reduce){.ham{left:24px}}
+@media(max-width:600px){.floor{grid-template-columns:repeat(18,minmax(0,1fr))}.floor .rib:nth-child(n+19){display:none}}
+</style>
+<section class="band end"><div class="in">
+ <h2>Us dost ko bhejo jo har photo leta hai</h2><p class="lead">Send this to the friend who takes every photo. Then tell us when we can shoot the pilot.</p>
+ <a class="btn" href="mailto:work@growster.in?subject=Launde%20Lapaade%20pilot">Write to work@growster.in</a>
+ </div><div class="floor" id="floor"><img class="ham" src="/brand/growster-hamster-pink.svg" alt=""></div>
+</section></main>
+
+<script src="/snitch/ip/art.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+/* hero: each rib of glass shows a squeezed slice of the picture behind it */
+const H=hero(),pic=$('pic'),N=14,uri='url("data:image/svg+xml,'+encodeURIComponent(H.replace('<svg ','<svg preserveAspectRatio="none" '))+'")',g0=.54,rw=(1-g0)/N,z=.42;
+pic.innerHTML=H+'<div class="glass" aria-hidden="true">'+Array.from({length:N},(_,i)=>{const c=g0+(i+.5)*rw,pos=rw/2-c*z;return`<i style="--i:${i};background-size:${z/rw*100}% 100%;background-position:${pos/(rw-z)*100}% 0"></i>`}).join('')+'</div>';
+pic.querySelectorAll('i').forEach(e=>e.style.backgroundImage=uri);
+const caps=['<b>“4,212 photos hain. Tu kahan hai?”</b>There are 4,212 photos. Where are you?','<b>“Toh frame bada kar lenge.”</b>Then we’ll make the frame bigger.'];$('cap').innerHTML=caps[0];
+$('frame').onclick=()=>{const o=pic.classList.toggle('open');$('cap').innerHTML=caps[+o];$('frame').textContent=o?'Hide him again':'Make the frame bigger';$('frame').setAttribute('aria-pressed',o)};
+
+const C=[['V','Vishal, 29','Rent, gas, plumber, everyone’s problems. The sorted one.','His own life is on hold. Everything for the family, and “baad mein” for himself.','wall',0],
+['S','Shubham, 24','The funny one, and the best editor in any room.','His network breaks the second a conversation turns to English.','kit',0],
+['B','Bobby, 27','Good-looking, topper, going places.','His real name is Babban, and the image is ahead of the man.','nite',0],
+['T','Tara','The neighbour who comes down “wifi ke liye”.','Stays twenty minutes, says the one true line and leaves.','nite',1],
+['G','Guddi','Vishal’s younger sister, mostly on the phone.','The only person who can boss him around.','wall',1],
+['R','Ritika','Bobby’s colleague. She got the promotion he told his family was his.','She’s also the first to ask if he’s okay.','kit',1]];
+$('cast').innerHTML=C.map(([k,n,a,b,bg,w])=>`<li class="${w?'w':''}"><span class="p">${svg(400,w?267:400,`<rect width="400" height="400" fill="url(#${bg})"/>`+man(k,{x:200,y:w?104:165,s:w?1.3:1.75,mood:{V:'smile',S:'laugh',B:'pose',T:'side',G:'smile',R:'smile'}[k],specs:0,open:k==='B'?'#8e2f4c':0}),n)}</span><h3>${n}</h3><p>${a}</p><p><b>${b}</b></p></li>`).join('');
+document.querySelectorAll('.cast .p svg').forEach(s=>s.setAttribute('preserveAspectRatio','xMidYMin slice'));
+
+const D=[['Vishal, shooting','Chin neeche. Haan. Aag.','Chin down. Yes. Fire.'],
+['Vishal','Main Employee of the Year ban gaya. HR ko shaam tak meri ek photo chahiye.','I’m Employee of the Year. HR wants a photo of me by evening.'],
+['Shubham','Yeh tu hai! “Yeh mera angootha hai.”','That’s you! “That’s my thumb.”'],
+['Bobby, holding out his best jacket','Yeh pehen.','Wear this. All three look at the jacket. Nobody says it.'],
+['Vishal says XL','3XL. Kapde main hi sukhata hoon, bhai.','Shubham, not looking up: 3XL. I’m the one who hangs your washing.'],
+['Vishal, stirring','Jo photo leta hai na, use koi side mein hone nahi bolta.','Nobody asks the man with the camera to step aside.'],
+['Forty minutes later','Yeh main udhaar lene waala hoon. “Tujhe nahi aayegi.”','I’m borrowing that. “It won’t fit you.” In three years, that line has never gone this way round.'],
+['Bobby','Plant rakh. “HR ko accha lagega. Sustainability.”','Put the plant down. “HR will like it.”'],
+['Guddi, on the video call','Le li, bhaiya.','Got it. He thought he was the one taking the photo.'],
+['Vishal, then Shubham','Frame kharaab ho jaayega. “Toh frame bada kar lenge.”','I’ll spoil the frame. “Then we’ll make it bigger.”'],
+['Shubham, reading a mail','Kuch nahi yaar.','It’s nothing, man. And that’s episode two.'],
+['End card','Us dost ko bhejo jo har photo leta hai.','Send this to the friend who takes every photo.']];
+D[6][0]='The shirt arrives';
+const reel=$('reel');reel.innerHTML=D.map((d,i)=>`<li>${svg(360,640,FR[i](),'Scene '+(i+1)+': '+d[0])}<span class="who">${d[0]}</span><span class="hi">${d[1]}</span><span class="en">${d[2]}</span></li>`).join('');
+const step=()=>reel.children[1].offsetLeft-reel.children[0].offsetLeft,at=()=>Math.min(11,Math.round(reel.scrollLeft/step()));
+const go=d=>reel.scrollTo({left:(reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4&&d>0)?0:(at()+d)*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const upd=()=>{const e=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-4;$('where').textContent=e?'The end, for now':'Scene '+(at()+1)+' of 12';$('next').textContent=e?'From the top':'Next scene'};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);reel.addEventListener('scroll',upd,{passive:true});upd();
+reel.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}};
+
+const K=[19,24,24,22,23,29,19,27,19,25,11,78,34,77,59,44,69,40,18,16,16,65,52,29,27,67,28,67,40,23,69,16,74,46,23,71,32,68,49,46,64,12,61,55,34,84,80,42,80,45,70,78,48,82,51,31,100,47,51,17,11,21,27,22];
+const au=$('au'),song=$('song');song.innerHTML=K.map(k=>`<div class="rib day" style="height:${k}%"></div>`).join('');
+const tick=()=>{const p=au.currentTime/(au.duration||30.1);[...song.children].forEach((r,i)=>r.classList.toggle('on',(i+.5)/64<p));$('time').textContent='0:'+String(Math.floor(au.currentTime)).padStart(2,'0')+' of 0:30';if(!au.paused)requestAnimationFrame(tick)};
+const pl=()=>$('play').textContent=au.paused?'Play the track':'Pause';
+const start=()=>au.play().catch(()=>{$('time').textContent='The track didn’t load. Refresh and try again.'});
+$('play').onclick=()=>au.paused?start():au.pause();au.onplay=()=>{pl();tick()};au.onpause=pl;au.onended=()=>{au.currentTime=0;pl();tick()};
+song.onclick=e=>{const b=song.getBoundingClientRect();au.currentTime=(e.clientX-b.left)/b.width*(au.duration||30);start()};
+
+const E=[['Main Hoon Nahi','I hide from photos','Bobby orders Vishal a shirt that fits'],['English Vanish','I’m scared of English','A fresh shirt before the big call'],['Kabhi Laddoo Kabhi Gham','I didn’t get the promotion','His mother likes the shirt, promotion or not'],['Yeh Dosti Hum Seen Pe Chhodenge','I was ashamed, so I stopped calling','A shirt sent to the friend he lost touch with'],['Haha Toh Phasa','I’m lonely, not in love','A panic order, an hour late for romance'],['Hum Bobby Ke Hain Koun','I’m embarrassed by who I was','A new shirt, worn over the old school T-shirt'],['Go Salary Gone','I can’t afford the trip','Three beach shirts for a Goa on the terrace'],['Ghar Aaja Padosi','I don’t like living alone','Tara’s thank you, or “wifi ka bill”'],['Papa Kehte Hain Computer Karega','My father doesn’t know what I do','A shirt for Papa, whose size nobody knows'],['Aakhri Naashta','I’m leaving and didn’t tell you','The joke that breaks the fight: “Fashion brand hai, ration brand nahi!”'],['All Izz Hell','I don’t know how to be looked after','A soft T-shirt for a friend with fever'],['Jaa Shubham Jaa','I’ll miss you','A goodbye shirt for day one in a new city']];
+$('eps').insertAdjacentHTML('beforeend',E.map((e,i)=>`<li><span class="n">${i+1}</span><h3>${e[0]}</h3><span class="s">${e[1]}</span><span class="k">${e[2]}</span></li>`).join(''));
+
+const TH='<path d="M-6 128Q-10 84 22 76Q50 76 50 128Z" fill="#a5663f"/><path d="M8 98Q10 82 24 82Q40 84 40 99Q24 92 8 98Z" fill="#e9b998"/>',sh=(bg,b)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${DEFS}<rect width="120" height="120" fill="${bg}"/>${b}</svg>`;
+const R=[sh('url(#kit)',man('S',{x:66,y:50,s:.72,mood:'laugh',tilt:-10})+TH),sh('#3435a8',man('B',{x:62,y:50,s:.72,mood:'pose',specs:1,open:'#8e2f4c'})+TH),sh('#ffd2a0',man('G',{x:64,y:50,s:.74,mood:'smile',shirt:'#3f57d6'})+TH),sh('#7650e0',man('B',{x:44,y:54,s:.56,mood:'laugh'})+man('S',{x:84,y:56,s:.56,mood:'pose',tilt:8})+TH),sh('#8a4fb8',man('T',{x:64,y:50,s:.74,mood:'side'})+TH),sh('#ff9478',man('S',{x:62,y:50,s:.72,mood:'down',tilt:12})+TH),sh('#e0609a',man('B',{x:60,y:50,s:.72,mood:'down',tilt:-8})+TH),sh('#4a52d8',man('P',{x:62,y:50,s:.72,mood:'flat'})+TH)];
+const ME=sh('url(#wall)',man('B',{x:26,y:54,s:.5,mood:'down',open:'#8e2f4c'})+man('S',{x:96,y:56,s:.5,mood:'laugh',tilt:8})+man('V',{x:60,y:56,s:.6,mood:'laugh',shirt:GREEN}));
+const grid=o=>{$('roll').innerHTML=(o?[ME,...R]:['<span class="soon">Next photo: Sunday</span>',...R]).join('');$('rcap').innerHTML=o?'<b>“Meri acchi aayi hai.”</b>I look good in this one.':'<b>Eight photos. Eight thumbs.</b>The ninth goes up after episode 1.'};grid(0);
+$('post').onclick=()=>{const o=$('post').getAttribute('aria-pressed')!=='true';$('post').setAttribute('aria-pressed',o);$('post').textContent=o?'Back to the thumbs':'Skip to that night';grid(o)};
+
+const LN=[['Launde Lapaade','Season one, 54 posts. Season two, 48','day',w=>w===1?6:w<14?4:w>23?4:0],['Photo by Vishal','His own account, 32 photos','night',w=>w===1?8:w<14?2:0],['Ghanta Karega','Five cities, 30 posts','dawn',w=>w>13&&w<24?3:0]];
+$('lanes').innerHTML=LN.map(l=>`<div class="lane"><div class="t"><h3>${l[0]}</h3><span class="note">${l[1]}</span></div><div class="wk" role="img" aria-label="${l[0]}: ${l[1]}">${Array.from({length:35},(_,i)=>{const n=l[3](i+1);return n?`<div class="rib ${l[2]}" title="Week ${i+1}: ${n} post${n>1?'s':''}" style="grid-column:${i+1};height:${n/8*100}%"></div>`:''}).join('')}</div></div>`).join('')+'<div class="ax"><span style="left:0">Week 1</span><span style="right:62.900%">Week 13</span><span style="right:34.300%">Week 23</span><span style="right:0">Week 35</span></div>';
+
+$('cal').innerHTML=[['Week 1','Meet the flat',[['Mon','Vishal’s intro'],['Tue','Shubham’s intro'],['Wed','Bobby’s intro'],['Thu','Tara’s intro'],['Fri','Guddi’s intro'],['Sat','Ritika’s intro']]],
+['Week 2','Main Hoon Nahi',[['Mon','Tu kahan hai?'],['Wed','Tu pasta bana'],['Fri','Tu kab aayega?'],['Sun','Full episode']]],
+['Week 3','English Vanish',[['Mon','Quick call at six'],['Wed','Leverage. Synergy. Circle back'],['Fri','My English is slow'],['Sun','Full episode']]],
+['Week 4','Kabhi Laddoo Kabhi Gham',[['Mon','Laddoos for everyone'],['Wed','Maa likes the shirt'],['Fri','About that promotion'],['Sun','Full episode']]]].map(w=>`<li><div><span class="note">${w[0]}</span><h3>${w[1]}</h3></div><dl>${w[2].map(d=>`<div><dt>${d[0]}</dt><dd>${d[1]}</dd></div>`).join('')}</dl></li>`).join('');
+$('floor').insertAdjacentHTML('afterbegin',Array.from({length:36},(_,i)=>`<div class="rib day" style="height:${Math.round(38+26*Math.sin(i/3.2)+i*.95)}%"></div>`).join(''));
+}</script></body></html>

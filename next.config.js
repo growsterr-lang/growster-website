@@ -5,6 +5,8 @@ const nextConfig = {
     { source: '/portfolio', destination: '/work', permanent: false },
     { source: '/pcv', destination: '/creative-volume', permanent: false },
   ],
+  // Client pitch pages: plain HTML kept in public/, unlisted
+  rewrites: async () => [{ source: '/snitch/ip', destination: '/snitch/ip/index.html' }],
   headers: async () => [{ source: '/site/a/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] }],
 }
 module.exports = nextConfig
